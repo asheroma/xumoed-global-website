@@ -1,0 +1,1 @@
+XUMOed Global v1.8 — static responsive website project. Open index.html using VS Code Live Server or run start-local.bat on Windows. See README.md for setup and ASSET-CREDITS.md for image and trademark notes.
