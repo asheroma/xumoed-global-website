@@ -1,4 +1,4 @@
-# XUMOed Global — asset credits and usage notes (v1.8)
+# XUMOed Global — asset credits and usage notes (v1.9)
 
 ## Brand assets
 - `assets/xumo-mark.webp` — XUMOed emblem supplied by the user. Preserved without changing its silhouette. Used in the site header and footer, not in the Who We Are section.
@@ -6,7 +6,7 @@
 - `assets/brochure-reference.webp` — brochure reference supplied by the user.
 
 ## Study pathway photography
-1. **University Education** — Main entrance of International Islamic University Malaysia's Gombak campus. Image is served from the university's i-Perform host: [IIUM i-Perform](https://iperform.iium.edu.my/). The page caption links to this source. The image is an official IIUM-hosted visual; confirm any commercial reproduction or hotlinking permissions with IIUM before production use.
+1. **University Education** — UTM Kuala Lumpur, credited below.
 2. **School Education** — Classroom learning photograph served from Taylor's International School's official website: [Kuala Lumpur campus](https://www.tis.edu.my/kuala-lumpur-campus/). This identifies one real learning environment and is illustrative of school education; it does not represent every school in the XUMOed network. Image rights remain with Taylor's International School / the relevant rightsholder. Obtain permission for commercial use or replace with an approved media asset before public launch.
 
 ## Existing Malaysian destination and campus photography
@@ -19,11 +19,6 @@ The following photos remain in the campus gallery / destination / exchange secti
 
 Photo captions in the site include source links where applicable. See the linked source pages in the captions.
 
-## Institutional marks
-Institutional logos belong to their respective institutions/rightsholders. Their appearance in the directory is for identification only and does not imply endorsement, exclusivity or a formal appointment beyond the relationship XUMOed has separately confirmed. Obtain approved media files and any required permissions before production use.
+## Local files and directory labels
 
-## Ministry mark
-The Ministry of Education Malaysia mark remains in a separate public-authority reference area. It is not presented as a XUMOed partner or endorsement.
-
-## External media caveat
-Some photos and institutional marks are served from their original external websites. They require an internet connection and may change or be removed by their owners. Secure permission and approved media packs for commercial production.
+The five Wikimedia Commons photos above are stored as putrajaya.jpg, iium.jpg, um.jpg, utm.jpg and taylors.jpg respectively. The 1280px JPEGs are cropped for display with CSS. See the page credits for source and licence links. The directory uses text identifiers in place of third-party image requests. The school photo remains remote with school-fallback.svg available locally.

@@ -2024,3 +2024,95 @@ html { scroll-behavior: auto !important; }
   .about-aside-bottom { gap: 8px; font-size: 6px; }
   .about-aside-bottom span + span::before { margin-right: 8px; }
 }
+
+/* v1.9 — reading scale and keyboard access */
+[hidden] { display:none !important; }
+:focus-visible { outline:3px solid #b27a23; outline-offset:4px; box-shadow:0 0 0 3px white; }
+
+body :is(section, footer, dialog) p:not(.hero-attribution, .hero-eyebrow, .package-kind, .about-overline) { font-size:16px; line-height:1.6; }
+body :is(.button, .inline-link, .about-link, .school-card a, .footer-links a, .contact-detail a, .service-row button, .partner-explorer button, .dialog-close) { min-height:44px; display:inline-flex; align-items:center; font-size:15px; }
+body :is(.photo-credit, .photo-credit a, .campus-photo small, figcaption a, .hero-note, .tag-list span, .university-link, .footer-links small, .contact-detail small, .footer-bottom, .partner-group-index, .pathway-topline, .image-index) { font-size:13px; line-height:1.5; }
+body :is(.school-name,.university-name, .faq summary, .main-nav a) { font-size:16px; line-height:1.4; }
+body :is(.school-description,.university-meta,.partner-note,.package-card li,.checkbox-grid label,.consent-row span,.whatsapp-bubble,.about-overline,.package-kind) { font-size:14px; line-height:1.55; }
+body .enquiry-form :is(input,select,textarea) { font-size:16px; min-width:0; max-width:100%; }
+.enquiry-form :is(label,legend) { font-size:15px; min-width:0; }
+.enquiry-form :is(input:not([type=checkbox]),select,.checkbox-grid label) { min-height:44px; }
+.enquiry-form fieldset { min-inline-size:0; }
+.package-intro a { color:inherit; text-decoration:underline; }
+body .main-nav a { font-size:clamp(13px,1vw,16px); }
+body .hero-eyebrow, body .section-kicker { font-size:12px; line-height:1.45; letter-spacing:.1em; }
+body .hero-brand .hero-lede { font-size:clamp(16px,1.2vw,19px); }
+body .photo-credit { background:#102b3fee; color:white; padding:5px 9px; }
+body .logo-fallback { font-size:18px; letter-spacing:.03em; }
+body .school-logo .logo-fallback { font-size:15px; }
+body .about-aside-bottom { font-size:11px; flex-wrap:wrap; }
+@media (max-width:1080px) {
+  .main-nav:not(.is-open) { visibility:hidden; transform:none; pointer-events:none; }
+  body .main-nav.is-open { visibility:visible; transform:none; height:calc(100dvh - 78px); overflow:auto; }
+  body .main-nav a { font-size:16px; min-height:46px; }
+  body .menu-toggle { width:46px; height:46px; }
+  body.menu-open .whatsapp-bubble { display:none; }
+}
+@media (max-width:860px) {
+  .section-space { padding-block:52px; }
+  .about-aside, .why-section { display:none; }
+  .about-main { display:block; }
+  .about-principle { min-height:0; padding:20px; }
+  body .whatsapp-bubble { width:48px; height:48px; padding:0; justify-content:center; right:12px; bottom:12px; }
+  .whatsapp-bubble span + span { display:none; }
+  body .whatsapp-glyph { font-size:23px; }
+  .hero-inner.shell { padding-top:40px; }
+  .hero-brand #hero-title { font-size:clamp(36px,10.5vw,60px); }
+  body .hero-eyebrow { letter-spacing:.06em; }
+  body .hero-bottomline { display:none; }
+  .school-grid,.university-grid { gap:12px; }
+  body .school-card, body .university-card { min-width:0; min-height:0; height:auto; padding:16px; }
+  body :is(.school-logo,.university-logo) { height:auto; min-height:32px; margin-bottom:8px; }
+  .enquiry-form, .contact-detail, .footer-links, .dialog-inner, .service-title { overflow-wrap:anywhere; min-width:0; }
+  body .enquiry-form { padding:20px; }
+  body .dialog-inner { padding:48px 22px 24px; }
+  body .dialog-inner h2 { font-size:34px; }
+}
+@media (max-width:480px) {
+  body .school-grid, body .university-grid, .checkbox-grid { grid-template-columns:1fr; }
+  body .partner-explorer { flex-wrap:wrap; }
+  body .button { padding-inline:16px; gap:10px; white-space:normal; }
+  body .section-kicker { flex-wrap:wrap; }
+}
+#home .hero-eyebrow, #home .hero-note, .package-intro > span, .package-card-top, .partner-search-label, .contact-detail-label, .contact-detail small, .about-aside-top, .about-principle-no { font-size:13px; line-height:1.5; letter-spacing:.06em; }
+#main :is(.inline-link,.package-button,.authority-copy a,.contact-detail a,.consent-row,.partner-search-label,.destination-content > a,.exchange-content > button) { font-size:15px; line-height:1.5; }
+#main .package-button, #main .service-action { min-height:44px; min-width:44px; }
+#main .contact-detail a { display:flex; overflow-wrap:anywhere; }
+#main .partner-intro p { margin-block:16px; }
+#partner-search { font-size:16px; }
+#main .service-row { padding-inline:0; }
+#main .service-action { justify-content:center; }
+@media(max-width:680px) {
+  #main .service-row { grid-template-columns:24px minmax(0,1fr) 44px; gap:10px; }
+  .pathway-grid > *, .package-grid > * { min-width:0; }
+  #main .contact-detail a { font-size:14px; }
+  .partner-explorer button { white-space:normal; }
+  #main .about-shell { padding-block:44px; }
+  #main .about-overline { letter-spacing:.1em; }
+  #main .about-copy { padding:24px 18px; }
+  #main .package-card { padding:24px 18px; }
+  .service-title h3 { overflow-wrap:anywhere; }
+}
+#main .destination-content > p, #main .exchange-content > p { font-size:16px; line-height:1.6; }
+#main .hero-bottomline { padding-right:150px; font-size:13px; flex-wrap:wrap; }
+#main .hero-bottomline a { font-size:14px; }
+#main .pathway-content { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:680px) {
+  #main .pathway-card { grid-template-columns:minmax(0,1fr); }
+  #main .pathway-content { padding:20px 16px; }
+}
+
+/* Show the local school visual while the remote photo is pending. */
+.school-photo:not(.photo-ready) {
+  background: #d7ded8 url("assets/school-fallback.svg") center / cover no-repeat;
+}
+.school-photo:not(.photo-ready) .photo-credit { visibility: hidden; }
+#main .pathway-image .photo-credit { font-size: 13px; line-height: 1.45; }
+#main .pathway-image .photo-credit a { color: white; }
+#main .pathway-image .image-index { font-size: 12px; }
+main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-shadow: none; }
