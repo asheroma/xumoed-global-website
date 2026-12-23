@@ -14,6 +14,12 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   document.querySelectorAll('.pathway-image img, .destination-image img, .campus-photo img, .exchange-image img').forEach(image => {
+    const school = image.closest('.school-photo');
+    if (school) {
+      const reveal = () => school.classList.add('photo-ready');
+      if (image.complete && image.naturalWidth) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    }
     const recover = () => {
       const kind = image.closest('.school-photo') ? 'school' : image.closest('.destination-image') ? 'city' : 'campus';
       image.src = 'assets/' + kind + '-fallback.svg';
@@ -116,6 +122,8 @@
       if (!target) return;
       event.preventDefault();
       closeMenu();
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'auto' });
       history.replaceState(null, '', link.getAttribute('href'));
     });
@@ -167,8 +175,12 @@
       const matching = [...pathSelect.options].find(option => option.text.toLowerCase() === selectedPathway.toLowerCase());
       if (matching) pathSelect.value = matching.value;
     }
+    if (selectedService.endsWith(' package')) {
+      form.querySelector('[value="Complete package"]').checked = true;
+    }
     const messageField = form.elements.message;
     const note = [selectedService, selectedPathway].filter(Boolean).join(' — ');
+    feedback.textContent = '';
     if (note && !messageField.value.includes(note)) {
       messageField.value = [note, messageField.value].filter(Boolean).join('\n');
     }
@@ -284,6 +296,9 @@
       submit.classList.remove('is-loading');
     }
   });
+
+  // Enable submission only after the handler can prevent native form navigation.
+  form.querySelector('[type="submit"]').disabled = false;
 
   // Keep the floating shortcut clear of the enquiry form.
   if (config.whatsappNumber) {

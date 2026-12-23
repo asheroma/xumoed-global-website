@@ -2106,3 +2106,13 @@ body .about-aside-bottom { font-size:11px; flex-wrap:wrap; }
   #main .pathway-card { grid-template-columns:minmax(0,1fr); }
   #main .pathway-content { padding:20px 16px; }
 }
+
+/* Show the local school visual while the remote photo is pending. */
+.school-photo:not(.photo-ready) {
+  background: #d7ded8 url("assets/school-fallback.svg") center / cover no-repeat;
+}
+.school-photo:not(.photo-ready) .photo-credit { visibility: hidden; }
+#main .pathway-image .photo-credit { font-size: 13px; line-height: 1.45; }
+#main .pathway-image .photo-credit a { color: white; }
+#main .pathway-image .image-index { font-size: 12px; }
+main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-shadow: none; }
