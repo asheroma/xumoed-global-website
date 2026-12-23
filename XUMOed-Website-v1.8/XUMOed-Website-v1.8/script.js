@@ -375,9 +375,21 @@
     '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
     '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
   const outline = half + ' H328 L272 299 L315 229 C394 169 421 111 386 52 Z';
+  // Nested strokes share a leading edge. Shorter strokes concentrate the light
+  // near the tip, while the fine amber edge fades along the curved silhouette.
+  const light = [
+    [88, 1, .12], [75, 1.4, .16], [63, 1.8, .21], [52, 2.1, .27],
+    [42, 2.4, .34], [33, 2.65, .43], [25, 2.8, .52], [18, 2.8, .62],
+    [12, 2.6, .75], [7, 2, .9]
+  ].map(([length, width, opacity], i) =>
+    '<path pathLength="1000" d="' + outline + '" stroke-dasharray="0 ' +
+    (1000 - length) + ' ' + length + ' 0" stroke-width="' + width +
+    '" stroke-opacity="' + opacity + '" stroke="' +
+    (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#fffce1') + '"/>'
+  ).join('');
   trace.innerHTML = '<g><g class="wing-sketch">' + wing +
     '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>' +
-      '<g class="beam"><path class="spark" pathLength="1000" d="' + outline + '"/></g></g>';
+    '<g class="beam">' + light + '</g></g>';
   hero.append(trace);
 
   function alignTrace() {

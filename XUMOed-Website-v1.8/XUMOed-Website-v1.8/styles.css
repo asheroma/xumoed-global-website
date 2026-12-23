@@ -2135,18 +2135,13 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   stroke-linecap:round;
 }
 .wing-sketch { display:none; }
-.beam { fill:none; }
-#home .beam path {
-  /* One round cap travels the full perimeter without a trailing stroke. */
-  stroke-dasharray:0 1000;
+.beam {
+  fill:none;
   stroke-linecap:round;
-  stroke-width:5;
-  stroke:#fff9dc;
-  filter:drop-shadow(0 0 2px #ffca61);
-  animation: orbit 5.6s linear infinite !important;
+  filter:drop-shadow(0 0 2px #ffcf69) drop-shadow(0 0 6px #ffae36);
 }
-@media(max-width:1080px) {
-  #home .beam path { stroke-width:7; }
+#home .beam path {
+  animation: orbit 5.6s linear infinite !important;
 }
 @keyframes orbit {
   from { stroke-dashoffset:0; }
