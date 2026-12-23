@@ -13,33 +13,16 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Remote institutional marks are optional enhancements; keep a clear wordmark if a source is unavailable.
-  document.querySelectorAll('.university-logo, .school-logo').forEach(container => {
-    const image = container.querySelector('img');
-    const fallback = container.querySelector('.logo-fallback');
-    if (!image || !fallback) return;
-    const showFallback = () => { image.hidden = true; fallback.hidden = false; };
-    image.addEventListener('error', showFallback, { once: true });
-    image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; }, { once: true });
-    if (image.complete && image.naturalWidth === 0) showFallback();
-  });
-
-  // Photographs remain photographs: if a remote source is unavailable, show a quiet text fallback.
   document.querySelectorAll('.pathway-image img, .destination-image img, .campus-photo img, .exchange-image img').forEach(image => {
-    const showPhotoFallback = () => {
-      if (image.dataset.photoFallbackShown === 'true') return;
-      image.dataset.photoFallbackShown = 'true';
-      image.hidden = true;
-      const frame = image.closest('.pathway-image, .destination-image, .campus-photo, .exchange-image');
-      if (!frame || frame.querySelector('.photo-unavailable-note')) return;
-      const note = document.createElement('span');
-      note.className = 'photo-unavailable-note';
-      note.textContent = image.dataset.photoFallback || 'Photograph unavailable';
-      frame.append(note);
-      frame.classList.add('photo-unavailable');
+    const recover = () => {
+      const kind = image.closest('.school-photo') ? 'school' : image.closest('.destination-image') ? 'city' : 'campus';
+      image.src = 'assets/' + kind + '-fallback.svg';
+      image.alt = '';
+      const credit = image.parentElement.querySelector('.photo-credit');
+      if (credit) credit.hidden = true;
     };
-    image.addEventListener('error', showPhotoFallback, { once: true });
-    if (image.complete && image.naturalWidth === 0) showPhotoFallback();
+    if (image.complete && !image.naturalWidth) recover();
+    else image.addEventListener('error', recover, {once:true});
   });
 
   // Search and filter the institution directory without sending visitors to another page.
@@ -98,15 +81,6 @@
   }));
   updatePartnerDirectory();
 
-  document.querySelectorAll('.authority-logo').forEach(container => {
-    const image = container.querySelector('img');
-    const fallback = container.querySelector('.authority-logo-fallback');
-    if (!image || !fallback) return;
-    const showFallback = () => { image.hidden = true; fallback.hidden = false; };
-    image.addEventListener('error', showFallback, { once: true });
-    if (image.complete && image.naturalWidth === 0) showFallback();
-  });
-
   const closeMenu = () => {
     if (!menuToggle || !nav) return;
     menuToggle.setAttribute('aria-expanded', 'false');
@@ -123,9 +97,16 @@
     document.body.classList.toggle('menu-open', open);
   });
 
+  window.matchMedia('(max-width: 1080px)').addEventListener('change', closeMenu);
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+  });
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 
   // Smooth section navigation, with reduced-motion preferences respected in CSS.
@@ -141,7 +122,7 @@
   });
 
   // Keep the current top-level section lightly indicated in the navigation.
-  const observedSections = ['home', 'about', 'opportunities', 'partners', 'packages', 'services', 'exchange', 'contact']
+  const observedSections = ['home', 'about', 'opportunities', 'partners', 'packages', 'services', 'exchange', 'process', 'faq', 'contact']
     .map(id => document.getElementById(id)).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -191,8 +172,8 @@
     if (note && !messageField.value.includes(note)) {
       messageField.value = [note, messageField.value].filter(Boolean).join('\n');
     }
-    document.getElementById('contact').scrollIntoView({ behavior: 'auto' });
     form.elements.name.focus({ preventScroll: true });
+    form.scrollIntoView({block: 'start'});
   });
 
   function escapeHtml(value) {
@@ -235,9 +216,28 @@
     ].join('\n');
   }
 
+  const { name: fullName, phone } = form.elements;
+  function validateContact() {
+    fullName.setCustomValidity(fullName.value.trim() ? '' : 'Enter your name.');
+    const digits = phone.value.replace(/\D/g, '');
+    const valid = /^\+?[\d\s().-]+$/.test(phone.value.trim()) && digits.length >= 7 && digits.length <= 15;
+    phone.setCustomValidity(valid ? '' : 'Enter a phone number with 7 to 15 digits.');
+  }
+  form.addEventListener('input', () => {
+    feedback.textContent = '';
+    validateContact();
+  });
+  if (config.formEndpoint) {
+    form.querySelector('[type="submit"]').textContent = 'Send consultation request';
+    form.querySelector('.form-privacy').textContent = 'Your details are used to respond to your enquiry.';
+  }
+
+
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     feedback.textContent = '';
+    validateContact();
+    if (!form.reportValidity()) return;
     const data = collectFormData();
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
@@ -256,10 +256,9 @@
       } else if (config.contactEmail) {
         const subject = encodeURIComponent('XUMOed consultation enquiry');
         const body = encodeURIComponent(enquiryText(data));
-        window.location.href = `mailto:${encodeURIComponent(config.contactEmail)}?subject=${subject}&body=${body}`;
-        feedback.textContent = 'Your email app has been opened with the enquiry details. Please send the email to complete your request.';
-      } else {
-        feedback.textContent = 'This preview is not connected to an enquiry inbox yet. Your details have not been sent. Please use “Copy enquiry details” below, or add a contact email / form endpoint in site-config.js before publishing.';
+        window.location.href = `mailto:${config.contactEmail}?subject=${subject}&body=${body}`;
+        feedback.textContent = 'Send the draft in your email app. If it did not open, copy your details and email xumoed.agency@gmail.com.';
+
         let copyButton = document.getElementById('copy-enquiry');
         if (!copyButton) {
           copyButton = document.createElement('button');
@@ -271,7 +270,7 @@
         }
         copyButton.onclick = async () => {
           try {
-            await navigator.clipboard.writeText(enquiryText(data));
+            await navigator.clipboard.writeText(enquiryText(collectFormData()));
             showToast('Enquiry details copied.');
           } catch {
             showToast('Clipboard access was unavailable in this browser.');
@@ -286,7 +285,7 @@
     }
   });
 
-  // If the business adds a public WhatsApp number, show the contextual contact bubble.
+  // Keep the floating shortcut clear of the enquiry form.
   if (config.whatsappNumber) {
     const bubble = document.createElement('a');
     bubble.className = 'whatsapp-bubble';
@@ -296,5 +295,8 @@
     bubble.setAttribute('aria-label', 'Contact XUMOed on WhatsApp');
     bubble.innerHTML = '<span class="whatsapp-glyph">✆</span><span>Chat with us</span>';
     document.body.appendChild(bubble);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { bubble.hidden = entry.isIntersecting; }).observe(document.getElementById('contact'));
+    }
   }
 })();
