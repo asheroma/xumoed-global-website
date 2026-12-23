@@ -22,3 +22,26 @@ Photo captions in the site include source links where applicable. See the linked
 ## Local files and directory labels
 
 The five Wikimedia Commons photos above are stored as putrajaya.jpg, iium.jpg, um.jpg, utm.jpg and taylors.jpg respectively. The 1280px JPEGs are cropped for display with CSS. See the page credits for source and licence links. The directory uses text identifiers in place of third-party image requests. The school photo remains remote with school-fallback.svg available locally.
+
+## v1.10 institution marks
+
+Local WebP versions for directory identification, with blank margins trimmed. Marks belong to their owners. Verify usage permissions before publishing. These supersede the text-only treatment above.
+
+- [um.webp](https://umevent.um.edu.my/upload/811-1/Logo_UM-06.png)
+- [iium.webp](https://office.iium.edu.my/ocap/wp-content/uploads/sites/2/2025/07/Official_Logo_IIUM_Kanan_BlackText.png)
+- [utm.webp](https://logowik.com/content/uploads/images/universiti-teknologi-malaysia-utm8941.jpg)
+- [ukm.webp](https://international-sustainable-campus-network.org/wp-content/uploads/2023/10/Universiti-Kebangsaan-Malaysia_logo.png)
+- [upm.webp](https://www.freelogovectors.net/wp-content/uploads/2021/04/universiti-putra-malaysia-logo-freelogovectors.net_.png)
+- [unikl.webp](https://www.unikl.edu.my/wp-content/uploads/2026/07/main-logo.webp)
+- [uitm.webp](https://iknow.library.uitm.edu.my/71/7.haslightboxThumbnailVersion/Logo%20UiTM%20%28bg%20white%29.png)
+- [sunway.webp](https://cdn1.npcdn.net/images/1760498885b925abb1c06fa1413e0eeb1b68d2ca60.webp?from=jpg&md5id=7144e2ba113bacdd760b73ae7478c74e&new_height=1000&new_width=1000&type=9&w=1745910990)
+- [apu.webp](https://studynext.com/my/sites/default/files/2023-11/institution-asia-pacific-university.png)
+- [alfa.webp](https://sureexpo.com.my/__file/01HJNQ2GAE516PHXTGF5G1C5BZ)
+- [taylors.webp](https://cdn1.npcdn.net/images/055a8e720ecd22bd9a564e24fc051149_1750557731.jpeg?md5id=7144e2ba113bacdd760b73ae7478c74e&new_height=1000&new_width=1000&type=9&w=1745910990)
+- [iis.webp](https://privateinternationalschoolfair.com/storage/uploads/ZzLrrRanhC5EIZ2lAh1M5FmSnOl0FTRxBHNdK0Ux.png)
+- [brighton.webp](https://www.teachingabroaddirect.co.uk/storage/Banners%20and%20Logos/tefl/malaysia/brighton/brighton-logo.jpg)
+- [imas.webp](https://imas.edu.my/wp-content/uploads/2022/07/imas-logo-text-transparent-1-300x63.png)
+- [baseerah.webp](https://mint-edm.sgp1.digitaloceanspaces.com/production/IUNOlqdkvpUZQEaj798E6HyD2N8pn4.png)
+- [adni.webp](https://adni.edu.my/assets/images/home/logo.png)
+- [sayfol.webp](https://mint-edm.sgp1.digitaloceanspaces.com/production/o7ZcyNb4SCP3qhPmjf5ctFj63Z2hv4.jpg)
+- [tis.webp](https://static.wixstatic.com/media/120293_16f2730176184dfd96c6087fa36a1449~mv2.png/v1/fill/w_425%2Ch_425%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/120293_16f2730176184dfd96c6087fa36a1449~mv2.png)
