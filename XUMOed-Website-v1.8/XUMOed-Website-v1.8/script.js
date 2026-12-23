@@ -324,46 +324,93 @@
     else image.addEventListener('error', fallback, { once: true });
   });
 
-  // Draw each wing along its original silhouette, then dissolve into the supplied artwork.
-  function drawEmblem() {
-    const hero = document.querySelector('.hero-brand');
-    const mobile = matchMedia('(max-width:620px)').matches;
-    const photo = hero.querySelector(mobile ? '.hero-mobile-emblem' : '.hero-background');
+  const hero = document.querySelector('.hero-brand');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width:620px)');
+  const title = hero.querySelector('#hero-title');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const trace = document.createElementNS(svgNS, 'svg');
+  trace.classList.add('wing-trace');
+  trace.setAttribute('aria-hidden', 'true');
+
+  // The two artwork files use different crops of the same wing silhouette.
+  const half = 'M240 254 L94 52 C59 111 86 169 165 229 L208 299 L152 376 H240';
+  const wing = '<path pathLength="1" d="' + half + '"/>' +
+    '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
+    '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
+  const outline = half + ' H328 L272 299 L315 229 C394 169 421 111 386 52 Z';
+  trace.innerHTML = '<g><g class="wing-sketch">' + wing +
+    '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>' +
+    '<g class="beam">' + ['halo', 'trail', 'spark'].map(part =>
+      '<path class="' + part + '" pathLength="1000" d="' + outline + '"/>'
+    ).join('') + '</g></g>';
+  hero.append(trace);
+
+  function alignTrace() {
+    const photo = hero.querySelector(small.matches ? '.hero-mobile-emblem' : '.hero-background');
     const bounds = photo.getBoundingClientRect();
     const parent = hero.getBoundingClientRect();
-    const width = 480;
-    const height = mobile ? 424 : 280;
-    const fit = getComputedStyle(photo).objectFit === 'contain' ? Math.min : Math.max;
-    const scale = fit(bounds.width / width, bounds.height / height);
-    if (!scale) return;
-    const [x, y] = getComputedStyle(photo).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    const trace = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    trace.setAttribute('aria-hidden', 'true');
-    trace.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    trace.classList.add('wing-trace');
+    const height = small.matches ? 424 : 280;
+    const style = getComputedStyle(photo);
+    const fit = style.objectFit === 'contain' ? Math.min : Math.max;
+    const scale = fit(bounds.width / 480, bounds.height / height);
+    const [x, y] = style.objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    trace.setAttribute('viewBox', '0 0 480 ' + height);
+    trace.firstElementChild.setAttribute('transform', small.matches ? '' : 'translate(291 52) scale(.389)');
     Object.assign(trace.style, {
-      width: width * scale + 'px', height: height * scale + 'px',
-      left: bounds.left - parent.left + (bounds.width - width * scale) * x + 'px',
+      width: 480 * scale + 'px', height: height * scale + 'px',
+      left: bounds.left - parent.left + (bounds.width - 480 * scale) * x + 'px',
       top: bounds.top - parent.top + (bounds.height - height * scale) * y + 'px'
     });
-    const wing = '<path pathLength="1" d="M240 254 L94 52 Q38 140 165 229 L208 299 L152 376 H240"/>' +
-      '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
-      '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
-    const position = mobile ? '' : 'translate(291 52) scale(.389)';
-    trace.innerHTML = '<g transform="' + position + '">' + wing +
-      '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>';
-    hero.append(trace);
-    photo.classList.add('emblem-arrival');
+  }
+  alignTrace();
+  const observer = new ResizeObserver(alignTrace);
+  observer.observe(hero);
+  hero.querySelectorAll('.hero-background, .hero-mobile-emblem').forEach(img => observer.observe(img));
+
+  // Reserve the entire quote from the first frame. Screen readers get one stable heading.
+  if (!reduced.matches && (!location.hash || location.hash === '#home')) {
+    hero.classList.add('intro-playing');
+    const original = title.cloneNode(true);
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    title.setAttribute('aria-label', nodes.map(node => node.data).join(' '));
+    let i = 0;
+    for (const node of nodes) {
+      node.replaceWith(...Array.from(node.data, character => {
+        const letter = document.createElement('span');
+        letter.setAttribute('aria-hidden', 'true');
+        letter.textContent = character;
+        letter.style.setProperty('--delay', (100 + i++ * 84) + 'ms');
+        return letter;
+      }));
+    }
     const finish = () => {
-      trace.remove();
-      photo.classList.remove('emblem-arrival');
-      window.removeEventListener('resize', finish);
+      title.replaceChildren(...original.childNodes);
+      title.removeAttribute('aria-label');
+      hero.classList.remove('intro-playing');
+      reduced.removeEventListener('change', finish);
     };
-    window.addEventListener('resize', finish);
+    reduced.addEventListener('change', finish);
     setTimeout(finish, 3300);
   }
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) drawEmblem();
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'beam-toggle';
+  function setPaused(paused) {
+    hero.classList.toggle('beam-paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Resume logo light' : 'Pause logo light');
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
+  }
+  setPaused(false);
+  toggle.addEventListener('click', () => setPaused(!hero.classList.contains('beam-paused')));
+  hero.append(toggle);
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle('beam-offscreen', !entry.isIntersecting);
+  }).observe(hero);
+
 
   function enhanceGallery(deck) {
     const photos = Array.from(deck.querySelectorAll('figure'));
