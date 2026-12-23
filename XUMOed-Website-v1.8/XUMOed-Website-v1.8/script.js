@@ -1,4 +1,186 @@
+(function () {
+const locale = document.documentElement.lang;
+const messages = {
+  "Open navigation": {
+    "uz": "Menyuni ochish",
+    "ru": "Открыть меню"
+  },
+  "Close navigation": {
+    "uz": "Menyuni yopish",
+    "ru": "Закрыть меню"
+  },
+  "Search results": {
+    "uz": "Topilgan o‘quv yurtlari",
+    "ru": "Найдено учебных заведений"
+  },
+  "No institutions match that search. Try a different name or clear the filter.": {
+    "uz": "Mos o‘quv yurti topilmadi. Boshqa nomni kiriting yoki filtrni tozalang.",
+    "ru": "Ничего не найдено. Измените запрос или сбросьте фильтр."
+  },
+  "Let's talk about": {
+    "uz": "Muhokama qilamiz",
+    "ru": "Обсудим"
+  },
+  "What can we": {
+    "uz": "Qaysi yo‘nalish",
+    "ru": "Что вас"
+  },
+  "help you explore?": {
+    "uz": "sizni qiziqtiradi?",
+    "ru": "интересует?"
+  },
+  "Your selection will be added to the consultation form so our team can understand what you are looking for.": {
+    "uz": "Sizga qanday yordam kerakligini bilish uchun tanlovingizni so‘rov shakliga qo‘shamiz.",
+    "ru": "Добавим ваш выбор в форму, чтобы понять, какая помощь нужна."
+  },
+  "Next steps": {
+    "uz": "Keyingi qadamlarni tushuntiramiz.",
+    "ru": "Объясним, что делать дальше."
+  },
+  "XUMOed Global — consultation enquiry": {
+    "uz": "XUMOed Global — maslahat uchun so‘rov",
+    "ru": "XUMOed Global — запрос на консультацию"
+  },
+  "Name": {
+    "uz": "Ism",
+    "ru": "Имя"
+  },
+  "Phone / WhatsApp": {
+    "uz": "Telefon / WhatsApp",
+    "ru": "Телефон / WhatsApp"
+  },
+  "Email": {
+    "uz": "Elektron pochta",
+    "ru": "Электронная почта"
+  },
+  "Not provided": {
+    "uz": "Ko‘rsatilmagan",
+    "ru": "Не указано"
+  },
+  "Pathway": {
+    "uz": "Yo‘nalish",
+    "ru": "Направление"
+  },
+  "Destination": {
+    "uz": "Mamlakat",
+    "ru": "Страна"
+  },
+  "Services": {
+    "uz": "Xizmatlar",
+    "ru": "Услуги"
+  },
+  "Message": {
+    "uz": "Xabar",
+    "ru": "Сообщение"
+  },
+  "Enter your name.": {
+    "uz": "Ismingizni kiriting.",
+    "ru": "Укажите имя."
+  },
+  "Enter a phone number with 7 to 15 digits.": {
+    "uz": "7 dan 15 tagacha raqamdan iborat telefon raqamini kiriting.",
+    "ru": "Введите номер телефона от 7 до 15 цифр."
+  },
+  "Send consultation request": {
+    "uz": "So‘rov yuborish",
+    "ru": "Отправить запрос"
+  },
+  "Your details are used to respond to your enquiry.": {
+    "uz": "Ma’lumotlaringiz so‘rovingizga javob berish uchun ishlatiladi.",
+    "ru": "Используем ваши данные для ответа на запрос."
+  },
+  "The enquiry could not be delivered. Please try another contact method.": {
+    "uz": "So‘rov yuborilmadi. Boshqa aloqa usulidan foydalaning.",
+    "ru": "Не удалось отправить запрос. Свяжитесь с нами другим способом."
+  },
+  "Thank you. Your enquiry has been submitted.": {
+    "uz": "Rahmat. So‘rovingiz yuborildi.",
+    "ru": "Спасибо! Ваш запрос отправлен."
+  },
+  "Your consultation request has been submitted.": {
+    "uz": "Maslahat so‘rovi yuborildi.",
+    "ru": "Запрос на консультацию отправлен."
+  },
+  "XUMOed consultation enquiry": {
+    "uz": "XUMOed — maslahat uchun so‘rov",
+    "ru": "XUMOed — запрос на консультацию"
+  },
+  "Send the draft in your email app. If it did not open, copy your details and email xumoed.agency@gmail.com.": {
+    "uz": "Xatni pochta ilovasida yuboring. Ilova ochilmasa, matnni nusxalab, xumoed.agency@gmail.com manziliga yuboring.",
+    "ru": "Отправьте письмо в почтовом приложении. Если оно не открылось, скопируйте текст и отправьте его на xumoed.agency@gmail.com."
+  },
+  "Copy enquiry details": {
+    "uz": "So‘rovni nusxalash",
+    "ru": "Скопировать запрос"
+  },
+  "Enquiry details copied.": {
+    "uz": "So‘rov nusxalandi.",
+    "ru": "Запрос скопирован."
+  },
+  "Clipboard access was unavailable in this browser.": {
+    "uz": "Brauzer matnni nusxalashga ruxsat bermadi.",
+    "ru": "Браузер не разрешил копирование."
+  },
+  "Something went wrong. Please try again.": {
+    "uz": "Xatolik yuz berdi. Qayta urinib ko‘ring.",
+    "ru": "Произошла ошибка. Попробуйте ещё раз."
+  },
+  "Contact XUMOed on WhatsApp": {
+    "uz": "XUMOed’ga WhatsApp orqali yozish",
+    "ru": "Написать XUMOed в WhatsApp"
+  },
+  "Chat with us": {
+    "uz": "Bizga yozing",
+    "ru": "Написать нам"
+  },
+  "Resume logo light": {
+    "uz": "Logotip nurini davom ettirish",
+    "ru": "Возобновить подсветку логотипа"
+  },
+  "Pause logo light": {
+    "uz": "Logotip nurini to‘xtatish",
+    "ru": "Приостановить подсветку логотипа"
+  },
+  "Previous campus": {
+    "uz": "Oldingi kampus",
+    "ru": "Предыдущий кампус"
+  },
+  "Next campus": {
+    "uz": "Keyingi kampus",
+    "ru": "Следующий кампус"
+  },
+  "Campus photographs": {
+    "uz": "Kampus suratlari",
+    "ru": "Фотографии кампусов"
+  }
+};
+const translate = text => messages[text]?.[locale] ?? text;
+
 (() => {
+  const languages = document.querySelector('.languages');
+  const closeLanguages = () => { languages.open = false; };
+  document.addEventListener('click', event => {
+    if (!languages.contains(event.target)) closeLanguages();
+  });
+  document.addEventListener('focusin', event => {
+    if (!languages.contains(event.target)) closeLanguages();
+  });
+  document.addEventListener('keydown', event => {
+    if (languages.open && event.key === 'Escape') {
+      closeLanguages();
+      languages.querySelector('summary').focus();
+    }
+  });
+  languages.addEventListener('toggle', () => {
+    if (!languages.open) return;
+    closeMenu();
+    const current = Array.from(document.querySelectorAll('main section[id]')).reverse()
+      .find(section => (section.closest('.scroll-page') || section).getBoundingClientRect().top <= innerHeight * .4);
+    for (const link of languages.querySelectorAll('a')) {
+      link.hash = current && current.id !== 'home' ? current.id : '';
+    }
+  });
+
   const config = window.XUMO_CONFIG || {};
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
@@ -7,6 +189,7 @@
   const form = document.getElementById('enquiry-form');
   const feedback = document.getElementById('form-feedback');
   const toast = document.getElementById('toast');
+  let isPackage = false;
   let selectedService = '';
   let selectedPathway = '';
   let toastTimer;
@@ -71,8 +254,8 @@
     const total = universitiesVisible + schoolsVisible;
     if (partnerCount) {
       partnerCount.textContent = total
-        ? `Showing ${total} ${total === 1 ? 'institution' : 'institutions'}${query ? ` matching “${partnerSearch.value.trim()}”` : ''}.`
-        : 'No institutions match that search. Try a different name or clear the filter.';
+        ? (locale === 'en' ? `Showing ${total} ${total === 1 ? 'institution' : 'institutions'}${query ? ` matching “${partnerSearch.value.trim()}”` : ''}.` : translate('Search results') + ': ' + total)
+        : translate('No institutions match that search. Try a different name or clear the filter.');
     }
   }
   partnerSearch?.addEventListener('input', updatePartnerDirectory);
@@ -90,7 +273,7 @@
   const closeMenu = () => {
     if (!menuToggle || !nav) return;
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation');
+    menuToggle.setAttribute('aria-label', translate('Open navigation'));
     nav.classList.remove('is-open');
     document.body.classList.remove('menu-open');
   };
@@ -98,7 +281,7 @@
   menuToggle?.addEventListener('click', () => {
     const open = menuToggle.getAttribute('aria-expanded') !== 'true';
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuToggle.setAttribute('aria-label', open ? translate('Close navigation') : translate('Open navigation'));
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
   });
@@ -187,17 +370,20 @@
     const title = document.getElementById('dialog-title');
     const copy = document.querySelector('.dialog-copy');
     title.innerHTML = selectedService
-      ? `Let's talk about<br><em>${escapeHtml(selectedService)}.</em>`
-      : 'What can we<br><em>help you explore?</em>';
+      ? `${translate("Let's talk about")}<br><em>${escapeHtml(selectedService)}.</em>`
+      : translate('What can we') + '<br><em>' + translate('help you explore?') + '</em>';
     copy.textContent = selectedPathway
-      ? `We'll note your interest in ${selectedPathway.toLowerCase()} and help you understand the next steps.`
-      : 'Your selection will be added to the consultation form so our team can understand what you are looking for.';
+      ? selectedPathway + ' — ' + translate('Next steps')
+      : translate('Your selection will be added to the consultation form so our team can understand what you are looking for.');
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else document.getElementById('contact').scrollIntoView({ behavior: 'auto' });
   };
 
   document.querySelectorAll('[data-open-enquiry]').forEach(button => {
-    button.addEventListener('click', () => openDialog(button.dataset.service || '', button.dataset.pathway || ''));
+    button.addEventListener('click', () => {
+      isPackage = button.hasAttribute('data-package');
+      openDialog(button.dataset.service || '', button.dataset.pathway || '');
+    });
   });
 
   document.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
@@ -211,8 +397,8 @@
       const matching = [...pathSelect.options].find(option => option.text.toLowerCase() === selectedPathway.toLowerCase());
       if (matching) pathSelect.value = matching.value;
     }
-    if (selectedService.endsWith(' package')) {
-      form.querySelector('[value="Complete package"]').checked = true;
+    if (isPackage) {
+      form.querySelector('[data-bundle]').checked = true;
     }
     const messageField = form.elements.message;
     const note = [selectedService, selectedPathway].filter(Boolean).join(' — ');
@@ -253,31 +439,31 @@
 
   function enquiryText(data) {
     return [
-      'XUMOed Global — consultation enquiry',
-      `Name: ${data.name}`,
-      `Phone / WhatsApp: ${data.phone}`,
-      `Email: ${data.email || 'Not provided'}`,
-      `Pathway: ${data.pathway}`,
-      `Destination: ${data.destination}`,
-      `Services: ${data.services.join(', ') || 'Not specified'}`,
-      `Message: ${data.message || 'None'}`
+      translate('XUMOed Global — consultation enquiry'),
+      `${translate('Name')}: ${data.name}`,
+      `${translate('Phone / WhatsApp')}: ${data.phone}`,
+      `${translate('Email')}: ${data.email || translate('Not provided')}`,
+      `${translate('Pathway')}: ${data.pathway}`,
+      `${translate('Destination')}: ${data.destination}`,
+      `${translate('Services')}: ${data.services.join(', ') || translate('Not provided')}`,
+      `${translate('Message')}: ${data.message || translate('Not provided')}`
     ].join('\n');
   }
 
   const { name: fullName, phone } = form.elements;
   function validateContact() {
-    fullName.setCustomValidity(fullName.value.trim() ? '' : 'Enter your name.');
+    fullName.setCustomValidity(fullName.value.trim() ? '' : translate('Enter your name.'));
     const digits = phone.value.replace(/\D/g, '');
     const valid = /^\+?[\d\s().-]+$/.test(phone.value.trim()) && digits.length >= 7 && digits.length <= 15;
-    phone.setCustomValidity(valid ? '' : 'Enter a phone number with 7 to 15 digits.');
+    phone.setCustomValidity(valid ? '' : translate('Enter a phone number with 7 to 15 digits.'));
   }
   form.addEventListener('input', () => {
     feedback.textContent = '';
     validateContact();
   });
   if (config.formEndpoint) {
-    form.querySelector('[type="submit"]').textContent = 'Send consultation request';
-    form.querySelector('.form-privacy').textContent = 'Your details are used to respond to your enquiry.';
+    form.querySelector('[type="submit"]').textContent = translate('Send consultation request');
+    form.querySelector('.form-privacy').textContent = translate('Your details are used to respond to your enquiry.');
   }
 
 
@@ -297,15 +483,15 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-        if (!response.ok) throw new Error('The enquiry could not be delivered. Please try another contact method.');
-        feedback.textContent = 'Thank you. Your enquiry has been submitted.';
+        if (!response.ok) throw new Error(translate('The enquiry could not be delivered. Please try another contact method.'));
+        feedback.textContent = translate('Thank you. Your enquiry has been submitted.');
         form.reset();
-        showToast('Your consultation request has been submitted.');
+        showToast(translate('Your consultation request has been submitted.'));
       } else if (config.contactEmail) {
-        const subject = encodeURIComponent('XUMOed consultation enquiry');
+        const subject = encodeURIComponent(translate('XUMOed consultation enquiry'));
         const body = encodeURIComponent(enquiryText(data));
         window.location.href = `mailto:${config.contactEmail}?subject=${subject}&body=${body}`;
-        feedback.textContent = 'Send the draft in your email app. If it did not open, copy your details and email xumoed.agency@gmail.com.';
+        feedback.textContent = translate('Send the draft in your email app. If it did not open, copy your details and email xumoed.agency@gmail.com.');
 
         let copyButton = document.getElementById('copy-enquiry');
         if (!copyButton) {
@@ -313,20 +499,20 @@
           copyButton.type = 'button';
           copyButton.id = 'copy-enquiry';
           copyButton.className = 'copy-enquiry';
-          copyButton.textContent = 'Copy enquiry details';
+          copyButton.textContent = translate('Copy enquiry details');
           feedback.insertAdjacentElement('afterend', copyButton);
         }
         copyButton.onclick = async () => {
           try {
             await navigator.clipboard.writeText(enquiryText(collectFormData()));
-            showToast('Enquiry details copied.');
+            showToast(translate('Enquiry details copied.'));
           } catch {
-            showToast('Clipboard access was unavailable in this browser.');
+            showToast(translate('Clipboard access was unavailable in this browser.'));
           }
         };
       }
     } catch (error) {
-      feedback.textContent = error.message || 'Something went wrong. Please try again.';
+      feedback.textContent = error.message === translate('The enquiry could not be delivered. Please try another contact method.') ? error.message : translate('Something went wrong. Please try again.');
     } finally {
       submit.disabled = false;
       submit.classList.remove('is-loading');
@@ -343,8 +529,8 @@
     bubble.href = `https://wa.me/${String(config.whatsappNumber).replace(/\D/g, '')}`;
     bubble.target = '_blank';
     bubble.rel = 'noopener noreferrer';
-    bubble.setAttribute('aria-label', 'Contact XUMOed on WhatsApp');
-    bubble.innerHTML = '<span class="whatsapp-glyph">✆</span><span>Chat with us</span>';
+    bubble.setAttribute('aria-label', translate('Contact XUMOed on WhatsApp'));
+    bubble.innerHTML = '<span class="whatsapp-glyph">✆</span><span>' + translate('Chat with us') + '</span>';
     document.body.appendChild(bubble);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { bubble.hidden = entry.isIntersecting; }).observe(document.getElementById('contact'));
@@ -447,7 +633,7 @@
   toggle.className = 'beam-toggle';
   function setPaused(paused) {
     hero.classList.toggle('beam-paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Resume logo light' : 'Pause logo light');
+    toggle.setAttribute('aria-label', paused ? translate('Resume logo light') : translate('Pause logo light'));
     toggle.textContent = paused ? '▶' : 'Ⅱ';
   }
   setPaused(false);
@@ -463,13 +649,13 @@
     if (photos.length < 2) return;
     const controls = document.createElement('div');
     controls.className = 'campus-controls';
-    controls.innerHTML = '<button type="button" aria-label="Previous campus">←</button>' +
+    controls.innerHTML = '<button type="button" aria-label="' + translate('Previous campus') + '">←</button>' +
       '<span role="status" aria-live="polite"></span>' +
-      '<button type="button" aria-label="Next campus">→</button>';
+      '<button type="button" aria-label="' + translate('Next campus') + '">→</button>';
     deck.after(controls);
     deck.classList.add('campus-deck');
     deck.setAttribute('role', 'group');
-    deck.setAttribute('aria-label', 'Campus photographs');
+    deck.setAttribute('aria-label', translate('Campus photographs'));
     deck.tabIndex = 0;
     let index = 0;
     function show(step) {
@@ -507,5 +693,7 @@
     show(0);
   }
   enhanceGallery(document.querySelector('.campus-gallery-grid'));
+
+})();
 
 })();

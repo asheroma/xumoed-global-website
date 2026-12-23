@@ -10,6 +10,10 @@
   <meta property="og:type" content="website">
   <title>Study in Malaysia | School &amp; University Guidance | XUMOed Global</title>
   <link rel="canonical" href="https://xumoed.com/">
+  <link rel="alternate" hreflang="en" href="https://xumoed.com/">
+  <link rel="alternate" hreflang="uz" href="https://xumoed.com/uz.html">
+  <link rel="alternate" hreflang="ru" href="https://xumoed.com/ru.html">
+  <link rel="alternate" hreflang="x-default" href="https://xumoed.com/">
   <meta property="og:image" content="https://xumoed.com/assets/xumo-hero-scene.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +31,10 @@
         <span class="brand-mark"><img src="assets/xumo-mark.webp" alt=""></span>
         <span class="brand-copy"><span class="brand-name">XUMO<span>ed</span></span><span class="brand-caption">GLOBAL</span></span>
       </a>
+      <details class="languages">
+        <summary aria-label="Language · English">EN</summary>
+        <div><a lang="en" hreflang="en" href="index.html" aria-current="page">English</a><a lang="uz" hreflang="uz" href="uz.html">O‘zbekcha</a><a lang="ru" hreflang="ru" href="ru.html">Русский</a></div>
+      </details>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span>
       </button>
@@ -270,19 +278,19 @@
             <div class="package-card-top"><span>PACKAGE 01</span></div>
             <p class="package-kind">A clear start</p><h3>Admission<br>pathway</h3><p class="package-desc">For students who want guidance through choosing an institution and preparing an application.</p>
             <ul><li>Initial consultation</li><li>Institution and programme exploration</li><li>Application support</li><li>Document guidance</li></ul>
-            <button class="package-button" type="button" data-open-enquiry data-service="Admission pathway package">Discuss this package <span>→</span></button>
+            <button class="package-button" data-package type="button" data-open-enquiry data-service="Admission pathway package">Discuss this package <span>→</span></button>
           </article>
           <article class="package-card package-featured">
             <div class="package-card-top"><span>PACKAGE 02</span><span class="featured-label">A broader journey</span></div>
             <p class="package-kind">From offer to arrival</p><h3>Student<br>journey</h3><p class="package-desc">A coordinated combination of admission, visa and arrival-related support.</p>
             <ul><li>Admission pathway support</li><li>Student visa assistance</li><li>Accommodation coordination</li><li>Arrival support planning</li></ul>
-            <button class="package-button" type="button" data-open-enquiry data-service="Student journey package">Build my student journey <span>→</span></button>
+            <button class="package-button" data-package type="button" data-open-enquiry data-service="Student journey package">Build my student journey <span>→</span></button>
           </article>
           <article class="package-card">
             <div class="package-card-top"><span>PACKAGE 03</span></div>
             <p class="package-kind">A focused combination</p><h3>Arrival<br>essentials</h3><p class="package-desc">For students who have their study plans in place and need help preparing for arrival.</p>
             <ul><li>Accommodation assistance</li><li>Airport pickup coordination</li><li>Travel planning support</li><li>Pre-departure guidance</li></ul>
-            <button class="package-button" type="button" data-open-enquiry data-service="Arrival essentials package">Discuss this package <span>→</span></button>
+            <button class="package-button" data-package type="button" data-open-enquiry data-service="Arrival essentials package">Discuss this package <span>→</span></button>
           </article>
         </div>
         <div class="package-footnote"><span class="footnote-star">✳</span><p>Packages are starting points, not fixed bundles. We'll confirm what is available, what is included and the final quotation with you before proceeding.</p></div>
@@ -384,7 +392,7 @@
           <div class="form-row"><label>Full name *<input name="name" autocomplete="name" required placeholder="Your name"></label><label>Phone / WhatsApp *<input type="tel" name="phone" autocomplete="tel" required placeholder="Include country code"></label></div>
           <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
           <div class="form-row"><label>I'm interested in *<select name="pathway" required><option value="">Choose a pathway</option><option>University education</option><option>School education</option><option>Language programme</option><option>College / Foundation programme</option><option>Student / staff exchange</option><option>Not sure yet</option></select></label><label>Preferred destination<select name="destination"><option>Malaysia</option><option>Open to guidance</option><option>Other / not decided</option></select></label></div>
-          <fieldset class="form-services"><legend>What kind of help do you need?</legend><div class="checkbox-grid"><label><input type="checkbox" name="services" value="Complete package"><span>Complete package</span></label><label><input type="checkbox" name="services" value="Admission assistance"><span>Admission</span></label><label><input type="checkbox" name="services" value="Visa assistance"><span>Visa assistance</span></label><label><input type="checkbox" name="services" value="Accommodation"><span>Accommodation</span></label><label><input type="checkbox" name="services" value="Document processing"><span>Documents</span></label><label><input type="checkbox" name="services" value="Airport pickup / arrival"><span>Arrival support</span></label><label><input type="checkbox" name="services" value="Scholarship guidance"><span>Scholarships</span></label><label><input type="checkbox" name="services" value="Consultation only"><span>Consultation first</span></label></div></fieldset>
+          <fieldset class="form-services"><legend>What kind of help do you need?</legend><div class="checkbox-grid"><label><input type="checkbox" name="services" data-bundle value="Complete package"><span>Complete package</span></label><label><input type="checkbox" name="services" value="Admission assistance"><span>Admission</span></label><label><input type="checkbox" name="services" value="Visa assistance"><span>Visa assistance</span></label><label><input type="checkbox" name="services" value="Accommodation"><span>Accommodation</span></label><label><input type="checkbox" name="services" value="Document processing"><span>Documents</span></label><label><input type="checkbox" name="services" value="Airport pickup / arrival"><span>Arrival support</span></label><label><input type="checkbox" name="services" value="Scholarship guidance"><span>Scholarships</span></label><label><input type="checkbox" name="services" value="Consultation only"><span>Consultation first</span></label></div></fieldset>
           <label>What would you like us to know? <textarea name="message" rows="3" placeholder="Your study plans, questions or anything you'd like to discuss..."></textarea></label>
           <label class="consent-row"><input type="checkbox" name="consent" required><span>I agree that XUMOed may contact me about this enquiry. *</span></label>
           <button class="button button-gold form-submit" type="submit" disabled>Prepare enquiry email <span aria-hidden="true">↗</span></button>
