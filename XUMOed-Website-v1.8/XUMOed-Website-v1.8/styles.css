@@ -2136,12 +2136,17 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
 .wing-sketch { display:none; }
 .beam { fill:none; }
 #home .beam path {
-  stroke-dasharray:0 calc(1000 - var(--length)) var(--length) 0;
+  /* One round cap travels the full perimeter without a trailing stroke. */
+  stroke-dasharray:0 1000;
+  stroke-linecap:round;
+  stroke-width:5;
+  stroke:#fff9dc;
+  filter:drop-shadow(0 0 2px #ffca61);
   animation: orbit 5.6s linear infinite !important;
 }
-.beam .halo { --length:86; stroke:#ffbd52; stroke-width:9; filter:blur(5px); opacity:.85; }
-.beam .trail { --length:44; stroke:#ffe9a8; stroke-width:3; }
-.beam .spark { --length:6; stroke:white; stroke-width:5; filter:drop-shadow(0 0 3px #fff2b0); }
+@media(max-width:1080px) {
+  #home .beam path { stroke-width:7; }
+}
 @keyframes orbit {
   from { stroke-dashoffset:0; }
   to { stroke-dashoffset:-1000; }

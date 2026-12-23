@@ -341,9 +341,7 @@
   const outline = half + ' H328 L272 299 L315 229 C394 169 421 111 386 52 Z';
   trace.innerHTML = '<g><g class="wing-sketch">' + wing +
     '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>' +
-    '<g class="beam">' + ['halo', 'trail', 'spark'].map(part =>
-      '<path class="' + part + '" pathLength="1000" d="' + outline + '"/>'
-    ).join('') + '</g></g>';
+      '<g class="beam"><path class="spark" pathLength="1000" d="' + outline + '"/></g></g>';
   hero.append(trace);
 
   function alignTrace() {
