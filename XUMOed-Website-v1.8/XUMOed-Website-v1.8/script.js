@@ -315,3 +315,104 @@
     }
   }
 })();
+
+(()=>{
+  // Keep institution names searchable and readable even when a file is unavailable.
+  document.querySelectorAll('.university-logo img, .school-logo img').forEach(image => {
+    const fallback = () => { image.hidden = true; };
+    if (image.complete && !image.naturalWidth) fallback();
+    else image.addEventListener('error', fallback, { once: true });
+  });
+
+  // Draw each wing along its original silhouette, then dissolve into the supplied artwork.
+  function drawEmblem() {
+    const hero = document.querySelector('.hero-brand');
+    const mobile = matchMedia('(max-width:620px)').matches;
+    const photo = hero.querySelector(mobile ? '.hero-mobile-emblem' : '.hero-background');
+    const bounds = photo.getBoundingClientRect();
+    const parent = hero.getBoundingClientRect();
+    const width = 480;
+    const height = mobile ? 424 : 280;
+    const fit = getComputedStyle(photo).objectFit === 'contain' ? Math.min : Math.max;
+    const scale = fit(bounds.width / width, bounds.height / height);
+    if (!scale) return;
+    const [x, y] = getComputedStyle(photo).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const trace = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    trace.setAttribute('aria-hidden', 'true');
+    trace.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    trace.classList.add('wing-trace');
+    Object.assign(trace.style, {
+      width: width * scale + 'px', height: height * scale + 'px',
+      left: bounds.left - parent.left + (bounds.width - width * scale) * x + 'px',
+      top: bounds.top - parent.top + (bounds.height - height * scale) * y + 'px'
+    });
+    const wing = '<path pathLength="1" d="M240 254 L94 52 Q38 140 165 229 L208 299 L152 376 H240"/>' +
+      '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
+      '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
+    const position = mobile ? '' : 'translate(291 52) scale(.389)';
+    trace.innerHTML = '<g transform="' + position + '">' + wing +
+      '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>';
+    hero.append(trace);
+    photo.classList.add('emblem-arrival');
+    const finish = () => {
+      trace.remove();
+      photo.classList.remove('emblem-arrival');
+      window.removeEventListener('resize', finish);
+    };
+    window.addEventListener('resize', finish);
+    setTimeout(finish, 3300);
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) drawEmblem();
+
+  function enhanceGallery(deck) {
+    const photos = Array.from(deck.querySelectorAll('figure'));
+    if (photos.length < 2) return;
+    const controls = document.createElement('div');
+    controls.className = 'campus-controls';
+    controls.innerHTML = '<button type="button" aria-label="Previous campus">←</button>' +
+      '<span role="status" aria-live="polite"></span>' +
+      '<button type="button" aria-label="Next campus">→</button>';
+    deck.after(controls);
+    deck.classList.add('campus-deck');
+    deck.setAttribute('role', 'group');
+    deck.setAttribute('aria-label', 'Campus photographs');
+    deck.tabIndex = 0;
+    let index = 0;
+    function show(step) {
+      index = (index + step + photos.length) % photos.length;
+      photos.forEach((photo, i) => {
+        const depth = (i - index + photos.length) % photos.length;
+        photo.dataset.depth = depth;
+        photo.inert = depth !== 0;
+        photo.setAttribute('aria-hidden', String(depth !== 0));
+      });
+      const name = photos[index].querySelector('strong').textContent.split(' · ')[0];
+      controls.querySelector('span').textContent = (index + 1) + ' / ' + photos.length + '   —   ' + name;
+    }
+    controls.firstElementChild.addEventListener('click', () => show(-1));
+    controls.lastElementChild.addEventListener('click', () => show(1));
+    function onKey(event) {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      if (deck.contains(event.target)) deck.focus({preventScroll:true});
+      show(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+    deck.addEventListener('keydown', onKey);
+    controls.addEventListener('keydown', onKey);
+    let start;
+    deck.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    deck.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) show(dx < 0 ? 1 : -1);
+      start = null;
+    }, {passive:true});
+    show(0);
+  }
+  enhanceGallery(document.querySelector('.campus-gallery-grid'));
+
+})();
