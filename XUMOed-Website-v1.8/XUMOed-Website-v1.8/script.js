@@ -115,7 +115,43 @@
     }
   });
 
-  // Smooth section navigation, with reduced-motion preferences respected in CSS.
+  // Each section has its own short sticky range. The next section shares
+  // that space, so a tall directory still scrolls at native speed.
+  if ('ResizeObserver' in window && CSS.supports('height', '100svh')) {
+    const header = document.querySelector('.site-header');
+    const main = document.querySelector('main');
+    const sizes = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.offsetHeight;
+        if (entry.target === header) main.style.setProperty('--bar', height + 'px');
+        else entry.target.parentElement.style.setProperty('--page-height', height + 'px');
+      }
+    });
+    sizes.observe(header);
+    main.querySelectorAll(':scope > section').forEach(section => {
+      const page = document.createElement('div');
+      page.className = 'scroll-page';
+      section.before(page);
+      page.append(section);
+      sizes.observe(section);
+    });
+
+    // Back-tabbing must uncover controls underneath a later page.
+    main.addEventListener('focusin', event => {
+      const control = event.target;
+      const page = control.closest('.scroll-page');
+      if (!page || control.matches('section') || !control.matches(':focus-visible')) return;
+      const rect = control.getBoundingClientRect();
+      const next = page.nextElementSibling;
+      if (rect.top < header.offsetHeight || (next && rect.bottom > next.getBoundingClientRect().top)) {
+        const panel = page.firstElementChild.getBoundingClientRect();
+        const offset = Math.min(rect.top - panel.top - innerHeight / 2, panel.height - innerHeight);
+        window.scrollBy(0, page.getBoundingClientRect().top + Math.max(-header.offsetHeight, offset));
+      }
+    });
+  }
+
+  // Jump to the natural start of the page, even while its content is pinned.
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
       const target = document.querySelector(link.getAttribute('href'));
@@ -124,7 +160,7 @@
       closeMenu();
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'auto' });
+      (target.closest('.scroll-page') || target).scrollIntoView({ behavior: 'auto' });
       history.replaceState(null, '', link.getAttribute('href'));
     });
   });
@@ -339,9 +375,21 @@
     '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
     '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
   const outline = half + ' H328 L272 299 L315 229 C394 169 421 111 386 52 Z';
+  // Nested strokes share a leading edge. Shorter strokes concentrate the light
+  // near the tip, while the fine amber edge fades along the curved silhouette.
+  const light = [
+    [88, 1, .12], [75, 1.4, .16], [63, 1.8, .21], [52, 2.1, .27],
+    [42, 2.4, .34], [33, 2.65, .43], [25, 2.8, .52], [18, 2.8, .62],
+    [12, 2.6, .75], [7, 2, .9]
+  ].map(([length, width, opacity], i) =>
+    '<path pathLength="1000" d="' + outline + '" stroke-dasharray="0 ' +
+    (1000 - length) + ' ' + length + ' 0" stroke-width="' + width +
+    '" stroke-opacity="' + opacity + '" stroke="' +
+    (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#fffce1') + '"/>'
+  ).join('');
   trace.innerHTML = '<g><g class="wing-sketch">' + wing +
     '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>' +
-      '<g class="beam"><path class="spark" pathLength="1000" d="' + outline + '"/></g></g>';
+    '<g class="beam">' + light + '</g></g>';
   hero.append(trace);
 
   function alignTrace() {
