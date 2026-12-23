@@ -2092,6 +2092,7 @@ body .about-aside-bottom { font-size:11px; flex-wrap:wrap; }
   .pathway-grid > *, .package-grid > * { min-width:0; }
   #main .contact-detail a { font-size:14px; }
   .partner-explorer button { white-space:normal; }
+  #main .about-section { padding-top:0; }
   #main .about-shell { padding-block:44px; }
   #main .about-overline { letter-spacing:.1em; }
   #main .about-copy { padding:24px 18px; }
@@ -2231,4 +2232,42 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   .campus-deck [data-depth="2"] { transform:translateX(12%) scaleY(.84); }
   .campus-controls { gap:9px; }
   .campus-deck .campus-photo::after { background:linear-gradient(transparent 15%,rgba(7,24,37,.98)); }
+}
+
+/* Shared vertical space creates the page overlap without intercepting scroll. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  main > .scroll-page {
+    position: relative;
+    isolation: isolate;
+    --overlap: min(80svh, var(--page-height, 0px));
+  }
+  main > .scroll-page:not(:last-child) {
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+  main > .scroll-page:not(:last-child)::after {
+    content: "";
+    display: block;
+    height: var(--overlap);
+    pointer-events: none;
+  }
+  main > .scroll-page:not(:last-child) > section {
+    position: sticky;
+    top: min(var(--bar, 78px), 100svh - var(--page-height, 100svh));
+  }
+  main > .scroll-page + .scroll-page > section {
+    box-shadow: 0 -16px 42px rgba(5, 20, 32, .17);
+  }
+  main > .scroll-page > .hero-brand {
+    min-height: calc(100svh - var(--bar, 78px));
+  }
+  main > .scroll-page > .hero-brand .hero-inner {
+    min-height: calc(100svh - var(--bar, 78px) - 70px);
+  }
+  .scroll-page { scroll-margin-top: 0; }
+}
+@media screen and (max-width:860px) and (prefers-reduced-motion:no-preference) {
+  main > .scroll-page > .hero-brand .hero-inner {
+    min-height: calc(100svh - var(--bar, 78px));
+    justify-content: center;
+  }
 }

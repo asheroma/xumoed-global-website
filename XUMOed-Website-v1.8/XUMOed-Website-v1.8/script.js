@@ -115,7 +115,43 @@
     }
   });
 
-  // Smooth section navigation, with reduced-motion preferences respected in CSS.
+  // Each section has its own short sticky range. The next section shares
+  // that space, so a tall directory still scrolls at native speed.
+  if ('ResizeObserver' in window && CSS.supports('height', '100svh')) {
+    const header = document.querySelector('.site-header');
+    const main = document.querySelector('main');
+    const sizes = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.offsetHeight;
+        if (entry.target === header) main.style.setProperty('--bar', height + 'px');
+        else entry.target.parentElement.style.setProperty('--page-height', height + 'px');
+      }
+    });
+    sizes.observe(header);
+    main.querySelectorAll(':scope > section').forEach(section => {
+      const page = document.createElement('div');
+      page.className = 'scroll-page';
+      section.before(page);
+      page.append(section);
+      sizes.observe(section);
+    });
+
+    // Back-tabbing must uncover controls underneath a later page.
+    main.addEventListener('focusin', event => {
+      const control = event.target;
+      const page = control.closest('.scroll-page');
+      if (!page || control.matches('section') || !control.matches(':focus-visible')) return;
+      const rect = control.getBoundingClientRect();
+      const next = page.nextElementSibling;
+      if (rect.top < header.offsetHeight || (next && rect.bottom > next.getBoundingClientRect().top)) {
+        const panel = page.firstElementChild.getBoundingClientRect();
+        const offset = Math.min(rect.top - panel.top - innerHeight / 2, panel.height - innerHeight);
+        window.scrollBy(0, page.getBoundingClientRect().top + Math.max(-header.offsetHeight, offset));
+      }
+    });
+  }
+
+  // Jump to the natural start of the page, even while its content is pinned.
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
       const target = document.querySelector(link.getAttribute('href'));
@@ -124,7 +160,7 @@
       closeMenu();
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'auto' });
+      (target.closest('.scroll-page') || target).scrollIntoView({ behavior: 'auto' });
       history.replaceState(null, '', link.getAttribute('href'));
     });
   });
