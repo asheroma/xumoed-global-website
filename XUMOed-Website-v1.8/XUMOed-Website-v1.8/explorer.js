@@ -12,8 +12,6 @@
     single: t('One profile', 'Bitta profil', 'Один профиль'),
     example: t('Programme example', 'Dastur namunasi', 'Пример программы'),
     school: t('School guide', 'Maktab haqida', 'О школе'),
-    fees: t('Published fees', 'E’lon qilingan to‘lov', 'Стоимость по данным учреждения'),
-    ask: t('Check current fees', 'Narxni aniqlang', 'Уточните стоимость'),
     dates: t('Intake months', 'Qabul oylari', 'Месяцы набора'),
     entry: t('Before applying', 'Hujjat topshirishdan oldin', 'Перед подачей документов'),
     source: t('Official source', 'Rasmiy manba', 'Источник данных'),
@@ -22,9 +20,9 @@
     aid: t('Scholarships', 'Stipendiyalar', 'Стипендии'),
     apply: t('Apply through XUMOed', 'XUMOed orqali ariza berish', 'Подать заявку через XUMOed'),
     both: t('Discuss both options', 'Ikkala variant bo‘yicha maslahat', 'Обсудить оба варианта'),
-    note: t('These examples are for planning. Confirm current fees, eligibility and open intakes before applying.',
-      'Narxlar misol sifatida berilgan. Ariza berishdan oldin amaldagi to‘lovlar, talablar va qabul muddatlarini aniqlang.',
-      'Цены приведены для ориентира. Перед подачей уточните стоимость, требования и сроки приёма.'),
+    note: t('Confirm entry requirements and available places before applying.',
+      'Ariza berishdan oldin qabul talablari va bo‘sh o‘rinlarni aniqlang.',
+      'Перед подачей уточните условия приёма и наличие мест.'),
     prev: t('Previous profile', 'Oldingi profil', 'Предыдущий профиль'),
     next: t('Next profile', 'Keyingi profil', 'Следующий профиль'),
     details: t('Request for admissions guidance', 'Qabul bo‘yicha maslahat kerak', 'Нужна консультация по поступлению'),
@@ -109,10 +107,9 @@
     'yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr',
     'январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'
   ][i].split(' ');
-  function fact(label, value, note) {
+  function fact(label, value) {
     const line = make('div', 'xp-fact');
     line.append(make('dt', '', label), make('dd', '', value));
-    if (note) line.lastChild.append(make('small', '', note));
     return line;
   }
   function profile(id, first) {
@@ -140,13 +137,13 @@
     content.append(make('p','xp-meta',meta.split(' · ').slice(1).join(' · ')),title);
     if (p.rank) content.append(link(p.qs, 'QS World University Rankings 2027 · #' + p.rank));
     const facts = make('dl', 'xp-facts');
-    facts.append(fact(school ? text.school : text.example,p.programme[i]), fact(text.fees,p.fee || text.ask,p.basis[i]));
+    facts.append(fact(school ? text.school : text.example,p.programme[i]));
     const confirm = t('Check with admissions','Qabul bo‘limidan so‘rang','Уточните в приёмной комиссии');
     if (p.months.length || (other && !school)) facts.append(fact(text.dates,p.months.map(m => months[m-1]).join(' · ') || confirm));
     if (p.english || (other && !school)) facts.append(fact(t('English','Ingliz tili','Английский'),p.english || confirm));
     content.append(facts, make('h3','xp-heading',text.entry),make('p','xp-info',p.entry[i]));
     const links = make('div','xp-resources');
-    for (const key of ['source','study','aid','housing']) if (p[key]) links.append(link(p[key],text[key]));
+    for (const key of ['source','study','aid','housing']) if (p[key] && p[key] !== website) links.append(link(p[key],text[key]));
     links.append(link(website,text.website));
     content.append(links, make('p','xp-note',text.note));
     section.append(art,content);

@@ -18,16 +18,17 @@ test('all three directories have a matching profile for each logo', () => {
   }
 });
 
-test('profile data contains localized fee context, sources and working local assets', () => {
+test('profile data contains localized admissions information, sources and working local assets', () => {
   for (const [id,p] of Object.entries(profiles)) {
-    for (const key of ['programme','basis','entry']) {
+    for (const key of ['programme','entry']) {
       assert.equal(p[key].length,3,id);
       assert.ok(p[key].every(s=>s.trim()),id);
     }
     assert.ok(fs.existsSync(file('assets/institutions/'+id+'.webp')),id);
     if (p.photo) assert.ok(fs.existsSync(file(p.photo)),id);
     assert.ok(p.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12),id);
-    if (p.fee) assert.match(p.fee,/^(RM|USD) [\d,]+$/);
+    assert.ok(!('fee' in p || 'basis' in p),id);
+    assert.doesNotMatch(JSON.stringify(p), /\b(?:RM|USD|MYR)\s*\d|tuition|fees?|стоимост|to‘lov/i,id);
     assert.ok(p.source);
     if (p.rank) assert.ok(p.qs);
     for (const url of [p.source,p.study,p.aid,p.housing,p.qs].filter(Boolean)) {
