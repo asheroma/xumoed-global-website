@@ -548,19 +548,18 @@ const translate = text => messages[text]?.[locale] ?? text;
 
   const hero = document.querySelector('.hero-brand');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const small = matchMedia('(max-width:620px)');
   const title = hero.querySelector('#hero-title');
   const svgNS = 'http://www.w3.org/2000/svg';
   const trace = document.createElementNS(svgNS, 'svg');
   trace.classList.add('wing-trace');
   trace.setAttribute('aria-hidden', 'true');
 
-  // The two artwork files use different crops of the same wing silhouette.
-  const half = 'M240 254 L94 52 C59 111 86 169 165 229 L208 299 L152 376 H240';
-  const wing = '<path pathLength="1" d="' + half + '"/>' +
-    '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
-    '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
-  const outline = half + ' H328 L272 299 L315 229 C394 169 421 111 386 52 Z';
+  // NEXUS contours in the same coordinate space as the transparent PNG.
+  trace.setAttribute('viewBox', '0 0 320 307.6');
+  const left = 'M160 191 L29.3 9.2 C-4 63 24 115 93 167.3 L131.5 230.4 L80 299.2 L151.5 299.7 L160 288';
+  const outline = left + ' L168.4 299.9 L239.2 300 L188 231 L226.8 167.6 C296 115.5 323.5 63.5 290.4 9.7 Z';
+  const wing = '<path pathLength="1" d="M82.7 173.8 Q18 127.6 9.4 72.6 Q0 169.4 80.3 212.7 Q67 210.2 56.3 203.5 Q83 230 114 226.5 Z"/>' +
+    '<path pathLength="1" d="M123.4 234 Q94 242 66 215 Q96 276 123.4 234Z"/>';
   // Nested strokes share a leading edge. Shorter strokes concentrate the light
   // near the tip, while the fine amber edge fades along the curved silhouette.
   const light = [
@@ -573,32 +572,10 @@ const translate = text => messages[text]?.[locale] ?? text;
     '" stroke-opacity="' + opacity + '" stroke="' +
     (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#fffce1') + '"/>'
   ).join('');
-  trace.innerHTML = '<g><g class="wing-sketch">' + wing +
-    '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>' +
-    '<g class="beam">' + light + '</g></g>';
-  hero.append(trace);
-
-  function alignTrace() {
-    const photo = hero.querySelector(small.matches ? '.hero-mobile-emblem' : '.hero-background');
-    const bounds = photo.getBoundingClientRect();
-    const parent = hero.getBoundingClientRect();
-    const height = small.matches ? 424 : 280;
-    const style = getComputedStyle(photo);
-    const fit = style.objectFit === 'contain' ? Math.min : Math.max;
-    const scale = fit(bounds.width / 480, bounds.height / height);
-    const [x, y] = style.objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    trace.setAttribute('viewBox', '0 0 480 ' + height);
-    trace.firstElementChild.setAttribute('transform', small.matches ? '' : 'translate(291 52) scale(.389)');
-    Object.assign(trace.style, {
-      width: 480 * scale + 'px', height: height * scale + 'px',
-      left: bounds.left - parent.left + (bounds.width - 480 * scale) * x + 'px',
-      top: bounds.top - parent.top + (bounds.height - height * scale) * y + 'px'
-    });
-  }
-  alignTrace();
-  const observer = new ResizeObserver(alignTrace);
-  observer.observe(hero);
-  hero.querySelectorAll('.hero-background, .hero-mobile-emblem').forEach(img => observer.observe(img));
+  trace.innerHTML = '<g class="wing-sketch"><path pathLength="1" d="' + outline + '"/>' +
+    '<g>' + wing + '</g><g transform="translate(319.7 .4) scale(-1 1)">' + wing + '</g></g>' +
+    '<g class="beam">' + light + '</g>';
+  hero.querySelector('.nexus').append(trace);
 
   // Two native animations keep the text intact and avoid per-frame DOM updates.
   // Measure glyph boundaries once so narrow and wide letters appear in full.

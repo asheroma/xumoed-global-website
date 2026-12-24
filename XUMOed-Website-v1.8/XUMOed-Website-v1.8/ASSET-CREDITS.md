@@ -1,8 +1,7 @@
 # XUMOed Global — asset credits and usage notes (v1.9)
 
 ## Brand assets
-- `assets/xumo-mark.webp` — XUMOed emblem supplied by the user. Preserved without changing its silhouette. Used in the site header and footer, not in the Who We Are section.
-- `assets/xumo-hero-scene.webp` and `assets/xumo-hero-mobile.webp` — custom homepage hero treatments built around the supplied emblem.
+- `assets/nexus-white.png` — supplied XUMOed NEXUS emblem. The header, animated hero and footer use the same original PNG. The favicon and sharing card use this mark on navy.
 - `assets/brochure-reference.webp` — brochure reference supplied by the user.
 
 ## Study pathway photography
