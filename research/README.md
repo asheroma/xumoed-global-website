@@ -15,4 +15,6 @@ Programme names and facts were extracted from institutional listings, individual
 
 ## Photography
 
-New photos for UKM, UPM and UiTM use Wikimedia Commons with credits and licence links in each page. The other new profile photos are from institutional sites, with source URLs in institutions.json. Reuse permissions for those images have not been independently confirmed. Check agency permissions before public launch. IMAS and Taylor’s International School show their Kuala Lumpur campuses. UKM shows the Bangi stadium, APU the atrium and Sayfol the multipurpose hall.
+Commons licence and attribution details are in all three HTML credit sections. UM shows Dewan Tunku Canselor at night, UKM the ceremonial gong at Bangi, UPM the Sultan Salahuddin Abdul Aziz Shah Arts and Cultural Centre, and Sunway its main entrance. IIUM retains the mosque.
+
+The APU campus panorama is from the university flyer. Baseerah shows the school facade from MalaysiaSchool, ADNI the Sri Ukay entrance from SBB Binajaya’s project photographs and Sayfol the garden fountain from iSchoolAdvisor. IMAS and Taylor’s International School show their Kuala Lumpur campuses. See institutions.json for sources. Reuse permissions for non-Commons images have not been independently confirmed. Check agency permissions before public launch.

@@ -129,4 +129,22 @@
 .xp-pair .xp-course summary { font-size:15px }
 .xp-pair .xp-controls :is(input,select) { padding-inline:4px }
 .xp-photo .xp-campus { object-position:var(--campus-position,center) }
+.xp-art[data-campus="um"] { --campus-position:32% 40% }
+.xp-art[data-campus="ukm"] { --campus-position:50% 32% }
+.xp-art[data-campus="sunway"] { --campus-position:28% 54% }
+.xp-art[data-campus="sayfol"] { --campus-position:14% 60% }
+.xp-art[data-campus="adni"] { --campus-position:34% 52% }
+.xp-art[data-campus="tis"] { --campus-position:77% 50% }
+.xp-art[data-campus="iis"] { --campus-position:50% 20% }
+.xp-art[data-campus="iis"] .xp-campus { height:120% }
+.xp-art:is([data-campus="um"],[data-campus="sayfol"]) .xp-badge { left:auto; right:6% }
+@media(max-width:850px) {
+  .xp-photo .xp-badge { width:clamp(98px,31%,142px); height:62px; padding:8px; left:5%; top:12px }
+  .xp-photo .xp-badge img { max-height:46px }
+  .xp-art:is([data-campus="um"],[data-campus="sayfol"]) .xp-badge { left:auto }
+}
+@media(max-width:600px) {
+  .xp-pair .xp-photo .xp-badge { width:58%; height:45px; padding:5px }
+  .xp-pair .xp-photo .xp-badge img { max-height:35px }
+}
 .xp-guide summary { color:var(--navy); font-weight:600; cursor:pointer; padding:12px 0; border-block:1px solid var(--line) }

@@ -1,4 +1,23 @@
 (() => {
+  // Compare inclusive spans in months. Semester calendars vary by institution,
+  // so keep semester labels distinct. A slash lists separate study options.
+  function spans(label) {
+    const match = label?.match(/^([\d.]+(?:\s*(?:[–\/-]\s*[\d.]+|\+))?) years?(?: (\d+) months?)?$/);
+    if (!match) return [];
+    const [,years,months] = match;
+    if (years.includes('/')) return years.split('/').map(n=>[12*n,12*n]);
+    const [start,end] = years.split(/[–-]/);
+    const min = 12*parseFloat(start) + Number(months || 0);
+    return [[min,years.endsWith('+') ? Infinity : end ? 12*end : min]];
+  }
+  function matchesDuration(actual,selected) {
+    if (!selected || actual===selected) return true;
+    return spans(selected).some(([lo,hi])=>spans(actual).some(([from,to])=>from<=hi && to>=lo));
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = matchesDuration;
+    return;
+  }
   const profiles = window.XUMO_PROFILES;
   if (!profiles || !window.HTMLDialogElement) return;
   const lang = document.documentElement.lang;
@@ -176,7 +195,7 @@
       const q = search.value.toLowerCase().trim().split(/\s+/);
       const exact = search.value && search.value===params.get('course');
       matches = courses.filter(c=>(!exact || c.name===search.value) && (!level.value || c.level===level.value) &&
-        (!intake.value || c.months.includes(+intake.value)) && (!length.value || c.duration===length.value) &&
+        (!intake.value || c.months.includes(+intake.value)) && matchesDuration(c.duration,length.value) &&
         (!english.value || c.english===english.value) && q.every(word=>c.name.toLowerCase().includes(word)));
       count.textContent = matches.length+' / '+courses.length;
       shown=0;
@@ -197,6 +216,7 @@
     const { name, meta, p, school, img } = cards.get(id);
     const section = make('article', 'xp-page');
     const art = make('div', 'xp-art');
+    art.dataset.campus = id;
     const badge = make('div', 'xp-badge');
     const logo = make('img', '');
     logo.alt = '';
