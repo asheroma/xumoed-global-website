@@ -774,38 +774,25 @@ h2 { font-size: clamp(42px, 4.5vw, 65px); line-height: 1.05; margin: 0; }
 }
 .college-callout .inline-link span { color: var(--gold-light); }
 .education-authority {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 28px;
-  align-items: center;
   margin-top: 28px;
   padding: 18px 21px;
   border: 1px solid var(--line);
   background: rgba(255,253,248,.55);
 }
-.authority-logo {
-  display: grid;
-  place-items: center;
-  min-height: 95px;
-  background: #fff;
-  padding: 8px;
-}
-.authority-logo img {
-  width: 100%;
-  max-height: 100px;
-  object-fit: contain;
-}
-.authority-copy h3 { font-size: 25px; }
+.authority-copy h3 { font-size: 25px; margin-top: 8px; }
 .authority-copy p {
   max-width: 700px;
   margin: 8px 0 5px;
-  color: #778284;
-  font-size: 9px;
-  line-height: 1.7;
+  color: #41575c;
+  font-size: 16px;
+  line-height: 1.6;
 }
 .authority-copy a {
-  color: #927448;
-  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #795422;
+  font-size: 15px;
   font-weight: 700;
 }
 .partner-disclaimer {
@@ -848,8 +835,7 @@ h2 { font-size: clamp(42px, 4.5vw, 65px); line-height: 1.05; margin: 0; }
   .school-name { font-size: 15px; }
   .college-callout { grid-template-columns: 1fr; gap: 17px; padding: 25px 20px; }
   .college-callout .inline-link { grid-column: 1; }
-  .education-authority { grid-template-columns: 1fr; gap: 16px; padding: 15px; }
-  .authority-logo { max-width: 190px; }
+  .education-authority { padding: 18px; }
   .authority-copy h3 { font-size: 23px; }
 }
 @media (max-width: 390px) {
@@ -880,15 +866,6 @@ h2 { font-size: clamp(42px, 4.5vw, 65px); line-height: 1.05; margin: 0; }
 .hero-photo-small .photo-credit { left: 7px; right: 7px; bottom: 7px; font-size: 6px; }
 .pathway-image .photo-credit { left: 12px; bottom: 11px; }
 .destination-image .photo-credit, .exchange-image .photo-credit { left: 16px; bottom: 15px; }
-.authority-logo-fallback {
-  display: block;
-  color: #173243;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: .08em;
-}
 .university-card:focus-visible,
 .school-card a:focus-visible,
 .main-nav a:focus-visible,
@@ -902,7 +879,6 @@ h2 { font-size: clamp(42px, 4.5vw, 65px); line-height: 1.05; margin: 0; }
   .hero-photo-small .photo-credit { display: none; }
   .partner-disclaimer { font-size: 8px; }
 }
-.authority-logo-fallback[hidden] { display: none; }
 
 
 /* XUMOed Global — visual upgrade: institution marks, campus editorial gallery, searchable directory */
@@ -2163,6 +2139,7 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   #home .beam path { animation:none !important; }
 }
 @media (prefers-reduced-motion:no-preference) {
+  #home.intro-playing #hero-title > :is(span, em) { will-change:clip-path; }
   #home.intro-playing .wing-sketch { display:block; animation:gild 3.1s both !important; }
   #home.intro-playing .wing-sketch path {
     stroke-dasharray:1; stroke-dashoffset:1;
@@ -2171,10 +2148,9 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   #home.intro-playing .wing-sketch path:nth-child(2) { animation-delay:.42s !important; }
   #home.intro-playing .wing-sketch path:nth-child(3) { animation-delay:.68s !important; }
   #home.intro-playing :is(.hero-background,.hero-mobile-emblem) { animation:reveal-emblem 3.1s both !important; }
-  #home.intro-playing #hero-title span { animation:type-glyph 1ms steps(1,end) var(--delay) both !important; }
-  #home.intro-playing .hero-attribution { animation:type-letter .45s ease 2.62s both !important; }
+  #home.intro-playing .hero-attribution { animation:type-letter .35s ease 1.65s both !important; }
 }
-@keyframes type-glyph { from { visibility:hidden; } to { visibility:visible; } }
+#hero-title > :is(span, em) { display:inline-block; max-width:100%; }
 @keyframes type-letter { from { opacity:0; } to { opacity:1; } }
 
 @keyframes trace-wing { to { stroke-dashoffset:0; } }

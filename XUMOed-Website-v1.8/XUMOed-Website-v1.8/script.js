@@ -600,27 +600,46 @@ const translate = text => messages[text]?.[locale] ?? text;
   observer.observe(hero);
   hero.querySelectorAll('.hero-background, .hero-mobile-emblem').forEach(img => observer.observe(img));
 
-  // Reserve the entire quote from the first frame. Screen readers get one stable heading.
+  // Two native animations keep the text intact and avoid per-frame DOM updates.
+  // Measure glyph boundaries once so narrow and wide letters appear in full.
+  function revealQuote() {
+    if (!title.animate) return;
+    const lines = [...title.querySelectorAll('span, em')];
+    const range = document.createRange();
+    const animations = lines.map((line, index) => {
+      const box = line.getBoundingClientRect();
+      const text = line.firstChild;
+      range.selectNodeContents(line);
+      const timing = { duration: 820, delay: index * 820, fill: 'backwards' };
+      if (!box.width || range.getClientRects().length !== 1) {
+        return line.animate([{opacity: 0}, {opacity: 1}], timing);
+      }
+      const frames = [{clipPath: 'inset(-25% 105% -25% -10%)', easing: 'steps(1, end)'}];
+      for (const match of text.data.matchAll(/\S/gu)) {
+        range.setEnd(text, match.index + match[0].length);
+        const right = range.getBoundingClientRect().right;
+        const hidden = 100 * (box.right - right) / box.width;
+        frames.push({clipPath: 'inset(-25% ' + hidden + '% -25% -10%)', easing: 'steps(1, end)'});
+      }
+      frames[frames.length - 1].clipPath = 'inset(-25% -10% -25% -10%)';
+      return line.animate(frames, timing);
+    });
+    const stop = () => animations.forEach(animation => animation.cancel());
+    reduced.addEventListener('change', stop);
+    Promise.allSettled(animations.map(animation => animation.finished))
+      .then(() => reduced.removeEventListener('change', stop));
+  }
+
   if (!reduced.matches && (!location.hash || location.hash === '#home')) {
     hero.classList.add('intro-playing');
-    const original = title.cloneNode(true);
-    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    title.setAttribute('aria-label', nodes.map(node => node.data).join(' '));
-    let i = 0;
-    for (const node of nodes) {
-      node.replaceWith(...Array.from(node.data, character => {
-        const letter = document.createElement('span');
-        letter.setAttribute('aria-hidden', 'true');
-        letter.textContent = character;
-        letter.style.setProperty('--delay', (100 + i++ * 84) + 'ms');
-        return letter;
-      }));
-    }
+    // Let Chrome paint the initial layout before starting the quote clock.
+    title.style.visibility = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      title.style.visibility = '';
+      if (hero.classList.contains('intro-playing') && !reduced.matches) revealQuote();
+    }));
     const finish = () => {
-      title.replaceChildren(...original.childNodes);
-      title.removeAttribute('aria-label');
+      title.style.visibility = '';
       hero.classList.remove('intro-playing');
       reduced.removeEventListener('change', finish);
     };
