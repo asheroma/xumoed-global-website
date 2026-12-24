@@ -218,7 +218,12 @@ const translate = text => messages[text]?.[locale] ?? text;
   const schoolHeading = document.querySelector('[data-partner-heading="school"]');
   const networkNote = document.querySelector('.network-note');
   const studyLevelStrip = document.querySelector('.study-level-strip');
-  let activePartnerFilter = 'all';
+  const requestedId = new URLSearchParams(location.search).get('institution');
+  let activePartnerFilter = schoolCards.some(card => card.querySelector('img').src.endsWith('/'+requestedId+'.webp')) || location.hash === '#ministry' ? 'school' : 'university';
+  const searches = {school:'', university:''};
+  const authority = document.querySelector('.education-authority');
+  const switcher = document.querySelector('.partner-filters');
+  authority.before(switcher);
 
   // Match common Uzbek apostrophes and Russian spelling variants in local place names.
   function directoryText(value) {
@@ -232,8 +237,9 @@ const translate = text => messages[text]?.[locale] ?? text;
     const filterCards = (cards, type) => {
       let visible = 0;
       cards.forEach(card => {
-        const matchesQuery = !query || directoryText([card.textContent, card.dataset.subject].join(' ')).includes(query);
-        const matchesType = activePartnerFilter === 'all' || activePartnerFilter === type;
+        const matchesQuery = !query || directoryText([card.textContent, card.dataset.subject].join(' ')).includes(query) ||
+          Boolean(window.XUMO_MATCH_COURSE?.(card,partnerSearch.value));
+        const matchesType = activePartnerFilter === type;
         const show = matchesQuery && matchesType;
         card.hidden = !show;
         if (show) visible += 1;
@@ -258,16 +264,31 @@ const translate = text => messages[text]?.[locale] ?? text;
     }
   }
   partnerSearch?.addEventListener('input', updatePartnerDirectory);
-  partnerFilterButtons.forEach(button => button.addEventListener('click', () => {
-    activePartnerFilter = button.dataset.partnerFilter || 'all';
+  function selectDirectory(kind) {
+    searches[activePartnerFilter] = partnerSearch.value;
+    activePartnerFilter = kind;
+    partnerSearch.value = searches[kind];
+    const school = kind === 'school';
+    const language = {uz:1,ru:2}[locale] || 0;
+    const label = (school ? ['Find a school','Maktab qidirish','Найти школу'] :
+      ['Find a university or college','Universitet yoki kollej qidirish','Найти вуз или колледж'])[language];
+    document.querySelector('.partner-search-label').textContent = label;
+    partnerSearch.setAttribute('aria-label', label);
+    partnerSearch.placeholder = (school ? ['Name, city or curriculum','Nomi, shahar yoki o‘quv dasturi','Название, город или программа школы'] :
+      ['Name, city or course','Nomi, shahar yoki yo‘nalish','Название, город или специальность'])[language];
+    document.getElementById('partners').dataset.directory = kind;
+    authority.hidden = !school;
+    document.querySelector('.college-callout').hidden = school;
     partnerFilterButtons.forEach(item => {
-      const active = item === button;
+      const active = item.dataset.partnerFilter === kind;
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
     updatePartnerDirectory();
-  }));
-  updatePartnerDirectory();
+  }
+  partnerFilterButtons.forEach(button => button.addEventListener('click', () => selectDirectory(button.dataset.partnerFilter)));
+  selectDirectory(activePartnerFilter);
+  window.addEventListener('hashchange',()=>{ if (location.hash==='#ministry') selectDirectory('school'); });
 
   const closeMenu = () => {
     if (!menuToggle || !nav) return;

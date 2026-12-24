@@ -23,8 +23,11 @@
   <script src="site-config.js"></script>
   <link rel="stylesheet" href="explorer.css">
   <script defer src="profiles.js"></script>
+  <script defer src="catalogue.js"></script>
   <script defer src="explorer.js"></script>
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="finder.css">
+  <script src="finder.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -139,11 +142,11 @@
         </div>
         <div class="pathway-grid">
           <article class="pathway-card pathway-university">
-            <div class="pathway-image pathway-photo university-photo"><img src="assets/utm.jpg" alt="Кампус Universiti Teknologi Malaysia в Куала-Лумпуре" loading="lazy"><span class="image-index">A / 01 · КУАЛА-ЛУМПУР</span><span class="photo-credit"><a href="https://www.utm.my/" target="_blank" rel="noopener noreferrer">utm.my <span aria-hidden="true">↗</span></a></span></div>
+            <div class="pathway-image pathway-photo university-photo"><img src="assets/utm.jpg" alt="Кампус Universiti Teknologi Malaysia в Куала-Лумпуре" loading="lazy"><span class="image-index">A / 01 · КУАЛА-ЛУМПУР</span><span class="photo-credit"><a href="?institution=utm#partners">Подробнее →</a></span></div>
             <div class="pathway-content"><div class="pathway-topline"><span>АБИТУРИЕНТАМ</span></div><h3>Высшее<br>образование</h3><p>Можно ли поступить на первый курс сразу после школы? Проверим требования вуза и при необходимости подберём подготовительную программу.</p><div class="tag-list"><span>Колледж</span><span>Подготовительный курс</span><span>Дипломная программа</span><span>Бакалавриат</span><span>Магистратура</span><span>PhD</span><span>Языковой курс</span></div><button class="inline-link" type="button" data-open-enquiry data-pathway="Высшее образование">Подобрать вуз <span>→</span></button></div>
           </article>
           <article class="pathway-card pathway-school">
-            <div class="pathway-image pathway-photo school-photo"><img src="https://www.tis.edu.my/wp-content/uploads/2026/12/Primary-1-opt.webp" alt="Ученик начальной школы Taylor’s International School на уроке" loading="lazy" decoding="async" width="1000" height="667" referrerpolicy="no-referrer"><span class="image-index">B / 02 · ШКОЛА</span><span class="photo-credit"><a href="https://www.tis.edu.my/kuala-lumpur-campus/" target="_blank" rel="noopener noreferrer">tis.edu.my <span aria-hidden="true">↗</span></a></span></div>
+            <div class="pathway-image pathway-photo school-photo"><img src="https://www.tis.edu.my/wp-content/uploads/2026/12/Primary-1-opt.webp" alt="Ученик начальной школы Taylor’s International School на уроке" loading="lazy" decoding="async" width="1000" height="667" referrerpolicy="no-referrer"><span class="image-index">B / 02 · ШКОЛА</span><span class="photo-credit"><a href="?institution=tis#partners">Подробнее →</a></span></div>
             <div class="pathway-content"><div class="pathway-topline"><span>РОДИТЕЛЯМ</span></div><h3>Школьное<br>образование</h3><p>Уточним, в какой класс смогут принять ребёнка. Сравним школьные программы, стоимость обучения и время в пути от дома до школы.</p><div class="tag-list"><span>Начальная школа</span><span>Средняя школа</span><span>Частные школы</span><span>Международные школы</span></div><button class="inline-link" type="button" data-open-enquiry data-pathway="Школьное образование">Подобрать школу <span>→</span></button></div>
           </article>
         </div>
@@ -167,24 +170,24 @@
       <div class="shell">
         <div class="section-heading split-heading campus-gallery-heading">
           <div><div class="section-kicker"><span>ОБЗОР КАМПУСОВ</span><span class="kicker-rule"></span><span>МАЛАЙЗИЯ</span></div><h2 id="campus-gallery-title">Четыре кампуса<br><em>Малайзии.</em></h2></div>
-          <p class="heading-aside">Посмотрите, как выглядят кампусы в разных городах Малайзии. По ссылке на каждом фото можно перейти на сайт вуза и изучить программы.</p>
+          <p class="heading-aside">Посмотрите четыре кампуса и откройте карточку вуза, чтобы изучить программы.</p>
         </div>
         <div class="campus-gallery-grid">
           <figure class="campus-photo campus-photo-tall">
             <img src="assets/iium.jpg" alt="Мечеть Султана Хаджи Ахмад Шаха в кампусе IIUM в Гомбаке" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">01 / GOMBAK</span><strong>IIUM · Мечеть Султана Хаджи Ахмад Шаха</strong><small><a href="https://www.iium.edu.my/" target="_blank" rel="noopener noreferrer">iium.edu.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <figcaption><span class="campus-photo-index">01 / GOMBAK</span><strong>IIUM · Мечеть Султана Хаджи Ахмад Шаха</strong><small><a href="?institution=iium#partners">Подробнее →</a></small></figcaption>
           </figure>
           <figure class="campus-photo campus-photo-wide">
-            <img src="assets/um.jpg" alt="Факультет компьютерных наук и информационных технологий Universiti Malaya" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">02 / KUALA LUMPUR</span><strong>Universiti Malaya · Факультет компьютерных наук</strong><small><a href="https://www.um.edu.my/" target="_blank" rel="noopener noreferrer">um.edu.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <img src="assets/um.jpg" alt="Universiti Malaya · Зал Dewan Tunku Canselor вечером" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
+            <figcaption><span class="campus-photo-index">02 / KUALA LUMPUR</span><strong>Universiti Malaya · Dewan Tunku Canselor</strong><small><a href="?institution=um#partners">Подробнее →</a></small></figcaption>
           </figure>
           <figure class="campus-photo campus-photo-wide">
             <img src="assets/utm.jpg" alt="Кампус Universiti Teknologi Malaysia в Куала-Лумпуре" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">03 / KUALA LUMPUR</span><strong>UTM · Кампус в Куала-Лумпуре</strong><small><a href="https://www.utm.my/" target="_blank" rel="noopener noreferrer">utm.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <figcaption><span class="campus-photo-index">03 / KUALA LUMPUR</span><strong>UTM · Кампус в Куала-Лумпуре</strong><small><a href="?institution=utm#partners">Подробнее →</a></small></figcaption>
           </figure>
           <figure class="campus-photo campus-photo-wide">
             <img src="assets/taylors.jpg" alt="Кампус Lakeside университета Taylor’s в Субанг-Джая" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">04 / SUBANG JAYA</span><strong>Taylor's University · Lakeside Campus</strong><small><a href="https://university.taylors.edu.my/" target="_blank" rel="noopener noreferrer">university.taylors.edu.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <figcaption><span class="campus-photo-index">04 / SUBANG JAYA</span><strong>Taylor's University · Lakeside Campus</strong><small><a href="?institution=taylors#partners">Подробнее →</a></small></figcaption>
           </figure>
         </div>
         <p class="campus-gallery-note">Фотографии кампусов не означают, что XUMOed представляет эти вузы или что приём заявок открыт.</p>
@@ -214,8 +217,7 @@
           <div class="partner-explorer-controls">
             <div class="partner-search-wrap"><span aria-hidden="true">⌕</span><input id="partner-search" type="search" placeholder="Название, город или направление" aria-label="Поиск вузов, колледжей и школ" autocomplete="off"></div>
             <div class="partner-filters" role="group" aria-label="Тип учебного заведения">
-              <button type="button" class="partner-filter is-active" data-partner-filter="all" aria-pressed="true">Все</button>
-              <button type="button" class="partner-filter" data-partner-filter="university" aria-pressed="false">Вузы и колледжи</button>
+              <button type="button" class="partner-filter is-active" data-partner-filter="university" aria-pressed="true">Вузы и колледжи</button>
               <button type="button" class="partner-filter" data-partner-filter="school" aria-pressed="false">Школы</button>
             </div>
           </div>
@@ -227,50 +229,50 @@
           <p>Поможем выбрать подготовительный курс, программу колледжа, бакалавриата, магистратуры или докторантуры.</p>
         </div>
         <div class="university-grid" aria-label="Список университетов и колледжей">
-          <a class="university-card" data-partner-kind="university" href="https://www.um.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Malaya — официальный сайт">
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/um.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UM</span></span>
-            <span class="university-name">Universiti Malaya</span><span class="university-meta">Куала-Лумпур · Государственный исследовательский университет</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.iium.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="International Islamic University Malaysia — официальный сайт">
+            <span class="university-name">Universiti Malaya</span><span class="university-meta">Куала-Лумпур · Государственный исследовательский университет</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/iium.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IIUM</span></span>
-            <span class="university-name">International Islamic University Malaysia</span><span class="university-meta">Гомбак · Многопрофильный университет</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.utm.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Teknologi Malaysia — официальный сайт">
+            <span class="university-name">International Islamic University Malaysia</span><span class="university-meta">Гомбак · Многопрофильный университет</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/utm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UTM</span></span>
-            <span class="university-name">Universiti Teknologi Malaysia</span><span class="university-meta">Джохор-Бару · Технологии и инженерное дело</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.ukm.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Kebangsaan Malaysia — официальный сайт">
+            <span class="university-name">Universiti Teknologi Malaysia</span><span class="university-meta">Джохор-Бару · Технологии и инженерное дело</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/ukm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UKM</span></span>
-            <span class="university-name">Universiti Kebangsaan Malaysia</span><span class="university-meta">Банги · Государственный университет</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://upm.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Putra Malaysia — официальный сайт">
+            <span class="university-name">Universiti Kebangsaan Malaysia</span><span class="university-meta">Банги · Государственный университет</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/upm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UPM</span></span>
-            <span class="university-name">Universiti Putra Malaysia</span><span class="university-meta">Серданг · Научные исследования и широкий выбор специальностей</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.unikl.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Kuala Lumpur — официальный сайт">
+            <span class="university-name">Universiti Putra Malaysia</span><span class="university-meta">Серданг · Научные исследования и широкий выбор специальностей</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/unikl.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UniKL</span></span>
-            <span class="university-name">Universiti Kuala Lumpur</span><span class="university-meta">Куала-Лумпур · Прикладное и техническое образование</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://uitm.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Teknologi MARA — официальный сайт">
+            <span class="university-name">Universiti Kuala Lumpur</span><span class="university-meta">Куала-Лумпур · Прикладное и техническое образование</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/uitm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UiTM</span></span>
-            <span class="university-name">Universiti Teknologi MARA</span><span class="university-meta">Малайзия · Государственный университет с несколькими кампусами</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://sunwayuniversity.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Sunway University — официальный сайт">
+            <span class="university-name">Universiti Teknologi MARA</span><span class="university-meta">Малайзия · Государственный университет с несколькими кампусами</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/sunway.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">SUNWAY</span></span>
-            <span class="university-name">Sunway University</span><span class="university-meta">Бандар-Сануэй · Частный университет</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.apu.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Asia Pacific University of Technology and Innovation — официальный сайт">
+            <span class="university-name">Sunway University</span><span class="university-meta">Бандар-Сануэй · Частный университет</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/apu.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">APU</span></span>
-            <span class="university-name">Asia Pacific University of Technology &amp; Innovation (APU)</span><span class="university-meta">Букит-Джалил · Технологии, инновации и творческие программы</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://alfa.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Alfa University College — официальный сайт">
+            <span class="university-name">Asia Pacific University of Technology &amp; Innovation (APU)</span><span class="university-meta">Букит-Джалил · Технологии, инновации и творческие программы</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/alfa.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">ALFA</span></span>
-            <span class="university-name">Alfa University College</span><span class="university-meta">Субанг-Джая · Подготовительные и дипломные программы, бакалавриат и последипломное образование</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://university.taylors.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Taylor's University — официальный сайт">
+            <span class="university-name">Alfa University College</span><span class="university-meta">Субанг-Джая · Подготовительные и дипломные программы, бакалавриат и последипломное образование</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/taylors.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">TAYLOR'S</span></span>
-            <span class="university-name">Taylor's University</span><span class="university-meta">Субанг-Джая · Частный университет</span><span class="university-link">Официальный сайт ↗</span>
-          </a>
+            <span class="university-name">Taylor's University</span><span class="university-meta">Субанг-Джая · Частный университет</span>
+          </article>
         </div>
         <div class="network-note"><span class="network-note-mark">+</span><p><strong>Вашего вуза нет в списке?</strong> Пришлите название вуза и специальности. Уточним, как подать документы.</p></div>
         <div class="study-level-strip"><span class="study-level-label">ВАРИАНТЫ ОБУЧЕНИЯ</span><span>Колледж</span><span>Подготовительный курс</span><span>Дипломная программа</span><span>Бакалавриат</span><span>Магистратура</span><span>PhD</span></div>
@@ -280,13 +282,13 @@
           <p>Посмотрите, по каким программам работают школы и в какие классы они принимают детей.</p>
         </div>
         <div class="school-grid" aria-label="Школы в сети XUMOed">
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/iis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IIS</span></span><span class="school-name">International Islamic School Malaysia</span><span class="school-description">Гомбак · Начальная и средняя школа, A-Level. Программа Cambridge и изучение ислама.</span><a href="https://iium-schools.edu.my/v3/iism/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/brighton.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BRIGHTON</span></span><span class="school-name">Brighton International School</span><span class="school-description">Сетиавангса, Куала-Лумпур · Программа Cambridge и экзаменационный центр IGCSE.</span><a href="https://brighton.edu.my/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/imas.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IMAS</span></span><span class="school-name">International Modern Arabic School (IMAS)</span><span class="school-description">Путраджая / Куала-Лумпур · Обучение на арабском и английском от детского сада до Cambridge A-Level.</span><a href="https://imas.edu.my/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/baseerah.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BASEERAH</span></span><span class="school-name">Baseerah International School</span><span class="school-description">Шри-Гомбак · Cambridge Primary, IGCSE и A-Level с исламским образованием.</span><a href="https://baseerah.edu.my/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/adni.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">ADNI</span></span><span class="school-name">ADNI Islamic School</span><span class="school-description">Ампанг · Частная школа с исламским образованием от дошкольной до средней ступени.</span><a href="https://www.adni.edu.my/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/sayfol.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">SAYFOL</span></span><span class="school-name">Sayfol International School</span><span class="school-description">Куала-Лумпур · Британская программа, Cambridge IGCSE и Pearson Edexcel.</span><a href="https://sayfol.edu.my/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/tis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">TAYLOR'S</span></span><span class="school-name">Taylor's International School</span><span class="school-description">Куала-Лумпур и Пучонг · Британская программа с дошкольного возраста до средней школы, IGCSE.</span><a href="https://www.tis.edu.my/" target="_blank" rel="noopener noreferrer">Сайт школы ↗</a></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/iis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IIS</span></span><span class="school-name">International Islamic School Malaysia</span><span class="school-description">Гомбак · Начальная и средняя школа, A-Level. Программа Cambridge и изучение ислама.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/brighton.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BRIGHTON</span></span><span class="school-name">Brighton International School</span><span class="school-description">Сетиавангса, Куала-Лумпур · Программа Cambridge и экзаменационный центр IGCSE.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/imas.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IMAS</span></span><span class="school-name">International Modern Arabic School (IMAS)</span><span class="school-description">Путраджая / Куала-Лумпур · Обучение на арабском и английском от детского сада до Cambridge A-Level.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/baseerah.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BASEERAH</span></span><span class="school-name">Baseerah International School</span><span class="school-description">Шри-Гомбак · Cambridge Primary, IGCSE и A-Level с исламским образованием.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/adni.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">ADNI</span></span><span class="school-name">ADNI Islamic School</span><span class="school-description">Ампанг · Частная школа с исламским образованием от дошкольной до средней ступени.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/sayfol.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">SAYFOL</span></span><span class="school-name">Sayfol International School</span><span class="school-description">Куала-Лумпур · Британская программа, Cambridge IGCSE и Pearson Edexcel.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/tis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">TAYLOR'S</span></span><span class="school-name">Taylor's International School</span><span class="school-description">Куала-Лумпур и Пучонг · Британская программа с дошкольного возраста до средней школы, IGCSE.</span></article>
         </div>
 
         <div class="college-callout">
@@ -348,7 +350,7 @@
     </section>
 
     <section class="exchange-section" id="exchange">
-      <div class="exchange-image"><img src="assets/iium.jpg" alt="Мечеть Султана Хаджи Ахмад Шаха в кампусе IIUM в Гомбаке" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph"><span class="photo-credit"><a href="https://www.iium.edu.my/" target="_blank" rel="noopener noreferrer">iium.edu.my <span aria-hidden="true">↗</span></a></span></div>
+      <div class="exchange-image"><img src="assets/iium.jpg" alt="Мечеть Султана Хаджи Ахмад Шаха в кампусе IIUM в Гомбаке" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph"><span class="photo-credit"><a href="?institution=iium#partners">Подробнее →</a></span></div>
       <div class="exchange-content">
         <div class="section-kicker section-kicker-light"><span>07</span><span class="kicker-rule"></span><span>ПЛАНЫ НА БУДУЩЕЕ</span></div>
 
@@ -446,10 +448,14 @@
     <details class="shell photo-licenses">
       <summary>Авторы фотографий и лицензии</summary>
       <ul>
-        <li>Урок в Taylor’s International School · <a href="https://www.tis.edu.my/kuala-lumpur-campus/" target="_blank" rel="noopener noreferrer">Официальный сайт школы</a></li>
+        <li>Урок в Taylor’s International School · TIS</li>
+        <li>UKM · Gong UKM · Wee Hong · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · размер изменён, фото кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Gong_UKM.jpg">Wikimedia Commons</a></li>
+        <li>UPM · PKKSSAAS · Wee Hong · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · размер изменён, фото кадрировано · <a href="https://commons.wikimedia.org/wiki/File:PKKSSAAS,_UPM.jpg">Wikimedia Commons</a></li>
+        <li>UiTM · Hayatiar · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · размер изменён, фото кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Universiti_Teknologi_MARA_(UiTM).jpg">Wikimedia Commons</a></li>
+        <li>Sunway University · *angys* · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · размер изменён, фото кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Sunway_University_main_entrance_2021.jpg">Wikimedia Commons</a></li>
         <li><strong>Perdana Putra</strong> · Фото: CEphoto, Uwe Aranas / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA-3.0</a> · кадрировано для показа · <a href="https://commons.wikimedia.org/wiki/File:Putrajaya_Malaysia_Perdana-Putra-01.jpg" target="_blank" rel="noopener noreferrer">Источник</a></li>
         <li><strong>IIUM · Мечеть Султана Хаджи Ахмад Шаха</strong> · Фото: Wiki Farazi · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Sultan_Haji_Ahmad_Shah_Mosque,_IIUM_20230828_120924.jpg" target="_blank" rel="noopener noreferrer">Источник фото</a></li>
-        <li><strong>Universiti Malaya · Факультет компьютерных наук</strong> · Фото: PeaceSeekers · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Fakulti_Sains_Komputer_dan_Teknologi_Maklumat_Universiti_Malaya.jpg" target="_blank" rel="noopener noreferrer">Источник фото</a></li>
+        <li><strong>Universiti Malaya · Dewan Tunku Canselor</strong> · Фото: PeaceSeekers · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Dewan_Tunku_Canselor_at_night.jpg" target="_blank" rel="noopener noreferrer">Источник фото</a></li>
         <li><strong>UTM · Кампус в Куала-Лумпуре</strong> · Фото: CEphoto, Uwe Aranas · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_UTM-Campus-Kuala-Lumpur-01.jpg" target="_blank" rel="noopener noreferrer">Источник фото</a></li>
         <li><strong>Taylor's University · Lakeside Campus</strong> · Фото: Md Shaifuzzaman Ayon · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · кадрировано · <a href="https://commons.wikimedia.org/wiki/File:Taylor%27s_Lakeside_Campus,_Subang_Jaya,_Malaysia.jpg" target="_blank" rel="noopener noreferrer">Источник фото</a></li>
       </ul>

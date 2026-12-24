@@ -25,14 +25,31 @@ test('profile data contains localized admissions information, sources and workin
       assert.ok(p[key].every(s=>s.trim()),id);
     }
     assert.ok(fs.existsSync(file('assets/institutions/'+id+'.webp')),id);
-    if (p.photo) assert.ok(fs.existsSync(file(p.photo)),id);
+    assert.ok(p.photo && fs.existsSync(file(p.photo)),id);
     assert.ok(p.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12),id);
     assert.ok(!('fee' in p || 'basis' in p),id);
     assert.doesNotMatch(JSON.stringify(p), /\b(?:RM|USD|MYR)\s*\d|tuition|fees?|стоимост|to‘lov/i,id);
-    assert.ok(p.source);
-    if (p.rank) assert.ok(p.qs);
-    for (const url of [p.source,p.study,p.aid,p.housing,p.qs].filter(Boolean)) {
+    const refs = require('../../../research/institutions.json')[id];
+    assert.ok(refs.source);
+    if (p.rank) assert.ok(refs.qs);
+    const {campus,...links} = refs;
+    if (p.campus) {
+      assert.equal(p.campus.length,3,id);
+      assert.ok(p.campus.every(group=>group.length===3 && group.every(Boolean)),id);
+      assert.ok(campus.housing,id);
+      if (id!=='alfa') assert.ok(campus.exchange && campus.awards,id);
+    }
+    for (const url of [...Object.values(links),...Object.values(campus||{})]) {
       assert.equal(new URL(url).protocol,'https:');
     }
+  }
+});
+
+test('public profiles and directory cards have no admissions links or prices', () => {
+  for(const file of ['index.html','uz.html','ru.html']){
+    assert.doesNotMatch(read(file),/href="https?:\/\/[^"]*(?:edu\.my|utm\.my|ukm\.my|sayfol\.edu)/i);
+  }
+  for(const file of ['profiles.js','catalogue.js']){
+    assert.doesNotMatch(read(file),/https?:|\b(?:RM|USD|MYR)\s*\d|tuition|fees?\b/i);
   }
 });

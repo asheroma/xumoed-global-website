@@ -23,8 +23,11 @@
   <script src="site-config.js"></script>
   <link rel="stylesheet" href="explorer.css">
   <script defer src="profiles.js"></script>
+  <script defer src="catalogue.js"></script>
   <script defer src="explorer.js"></script>
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="finder.css">
+  <script src="finder.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -139,11 +142,11 @@
         </div>
         <div class="pathway-grid">
           <article class="pathway-card pathway-university">
-            <div class="pathway-image pathway-photo university-photo"><img src="assets/utm.jpg" alt="Universiti Teknologi Malaysia campus in Kuala Lumpur" loading="lazy"><span class="image-index">A / 01 · KUALA LUMPUR</span><span class="photo-credit"><a href="https://www.utm.my/" target="_blank" rel="noopener noreferrer">utm.my <span aria-hidden="true">↗</span></a></span></div>
+            <div class="pathway-image pathway-photo university-photo"><img src="assets/utm.jpg" alt="Universiti Teknologi Malaysia campus in Kuala Lumpur" loading="lazy"><span class="image-index">A / 01 · KUALA LUMPUR</span><span class="photo-credit"><a href="?institution=utm#partners">View profile →</a></span></div>
             <div class="pathway-content"><div class="pathway-topline"><span>FOR APPLICANTS</span></div><h3>University<br>education</h3><p>Can you apply directly for a degree? We’ll check your qualifications and compare preparatory courses if you need one.</p><div class="tag-list"><span>College</span><span>Foundation</span><span>Diploma</span><span>Bachelor's</span><span>Master's</span><span>PhD</span><span>Language</span></div><button class="inline-link" type="button" data-open-enquiry data-pathway="University education">Find a university <span>→</span></button></div>
           </article>
           <article class="pathway-card pathway-school">
-            <div class="pathway-image pathway-photo school-photo"><img src="https://www.tis.edu.my/wp-content/uploads/2026/12/Primary-1-opt.webp" alt="A primary school pupil working on a classroom learning activity at Taylor's International School" loading="lazy" decoding="async" width="1000" height="667" referrerpolicy="no-referrer"><span class="image-index">B / 02 · SCHOOL LEARNING</span><span class="photo-credit"><a href="https://www.tis.edu.my/kuala-lumpur-campus/" target="_blank" rel="noopener noreferrer">tis.edu.my <span aria-hidden="true">↗</span></a></span></div>
+            <div class="pathway-image pathway-photo school-photo"><img src="https://www.tis.edu.my/wp-content/uploads/2026/12/Primary-1-opt.webp" alt="A primary school pupil working on a classroom learning activity at Taylor's International School" loading="lazy" decoding="async" width="1000" height="667" referrerpolicy="no-referrer"><span class="image-index">B / 02 · SCHOOL LEARNING</span><span class="photo-credit"><a href="?institution=tis#partners">View profile →</a></span></div>
             <div class="pathway-content"><div class="pathway-topline"><span>FOR PARENTS</span></div><h3>School<br>education</h3><p>We’ll check which year your child could enter and compare curricula, fees and the daily journey to school.</p><div class="tag-list"><span>Primary</span><span>Secondary</span><span>Private schools</span><span>International schools</span></div><button class="inline-link" type="button" data-open-enquiry data-pathway="School education">Find a school <span>→</span></button></div>
           </article>
         </div>
@@ -167,24 +170,24 @@
       <div class="shell">
         <div class="section-heading split-heading campus-gallery-heading">
           <div><div class="section-kicker"><span>CAMPUS TOUR</span><span class="kicker-rule"></span><span>MALAYSIA</span></div><h2 id="campus-gallery-title">Four campuses<br><em>in Malaysia.</em></h2></div>
-          <p class="heading-aside">From Gombak to Subang Jaya, explore four campuses and visit each university’s website to see what you can study there.</p>
+          <p class="heading-aside">Explore four campuses, then open a profile to see what you can study there.</p>
         </div>
         <div class="campus-gallery-grid">
           <figure class="campus-photo campus-photo-tall">
             <img src="assets/iium.jpg" alt="Sultan Haji Ahmad Shah Mosque at International Islamic University Malaysia, Gombak" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">01 / GOMBAK</span><strong>IIUM · Sultan Haji Ahmad Shah Mosque</strong><small><a href="https://www.iium.edu.my/" target="_blank" rel="noopener noreferrer">iium.edu.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <figcaption><span class="campus-photo-index">01 / GOMBAK</span><strong>IIUM · Sultan Haji Ahmad Shah Mosque</strong><small><a href="?institution=iium#partners">View profile →</a></small></figcaption>
           </figure>
           <figure class="campus-photo campus-photo-wide">
-            <img src="assets/um.jpg" alt="Faculty of Computer Science and Information Technology at Universiti Malaya" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">02 / KUALA LUMPUR</span><strong>Universiti Malaya · Faculty of Computer Science</strong><small><a href="https://www.um.edu.my/" target="_blank" rel="noopener noreferrer">um.edu.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <img src="assets/um.jpg" alt="Universiti Malaya · Dewan Tunku Canselor at night" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
+            <figcaption><span class="campus-photo-index">02 / KUALA LUMPUR</span><strong>Universiti Malaya · Dewan Tunku Canselor</strong><small><a href="?institution=um#partners">View profile →</a></small></figcaption>
           </figure>
           <figure class="campus-photo campus-photo-wide">
             <img src="assets/utm.jpg" alt="Universiti Teknologi Malaysia Kuala Lumpur campus" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">03 / KUALA LUMPUR</span><strong>UTM · Kuala Lumpur campus</strong><small><a href="https://www.utm.my/" target="_blank" rel="noopener noreferrer">utm.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <figcaption><span class="campus-photo-index">03 / KUALA LUMPUR</span><strong>UTM · Kuala Lumpur campus</strong><small><a href="?institution=utm#partners">View profile →</a></small></figcaption>
           </figure>
           <figure class="campus-photo campus-photo-wide">
             <img src="assets/taylors.jpg" alt="Taylor's University Lakeside Campus in Subang Jaya" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph">
-            <figcaption><span class="campus-photo-index">04 / SUBANG JAYA</span><strong>Taylor's University · Lakeside Campus</strong><small><a href="https://university.taylors.edu.my/" target="_blank" rel="noopener noreferrer">university.taylors.edu.my <span aria-hidden="true">↗</span></a></small></figcaption>
+            <figcaption><span class="campus-photo-index">04 / SUBANG JAYA</span><strong>Taylor's University · Lakeside Campus</strong><small><a href="?institution=taylors#partners">View profile →</a></small></figcaption>
           </figure>
         </div>
         <p class="campus-gallery-note">These photos show the campuses. They don’t confirm that we represent a university or that applications are open.</p>
@@ -214,8 +217,7 @@
           <div class="partner-explorer-controls">
             <div class="partner-search-wrap"><span aria-hidden="true">⌕</span><input id="partner-search" type="search" placeholder="Name, city or subject" aria-label="Search universities, colleges and schools" autocomplete="off"></div>
             <div class="partner-filters" role="group" aria-label="Filter institutions">
-              <button type="button" class="partner-filter is-active" data-partner-filter="all" aria-pressed="true">All institutions</button>
-              <button type="button" class="partner-filter" data-partner-filter="university" aria-pressed="false">Universities &amp; colleges</button>
+              <button type="button" class="partner-filter is-active" data-partner-filter="university" aria-pressed="true">Universities &amp; colleges</button>
               <button type="button" class="partner-filter" data-partner-filter="school" aria-pressed="false">Schools</button>
             </div>
           </div>
@@ -227,50 +229,50 @@
           <p>Compare foundation, diploma and degree programmes, from undergraduate study to a PhD.</p>
         </div>
         <div class="university-grid" aria-label="Selected university and college institutions">
-          <a class="university-card" data-partner-kind="university" href="https://www.um.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Malaya official website">
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/um.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UM</span></span>
-            <span class="university-name">Universiti Malaya</span><span class="university-meta">Kuala Lumpur · Public research university</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.iium.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="International Islamic University Malaysia official website">
+            <span class="university-name">Universiti Malaya</span><span class="university-meta">Kuala Lumpur · Public research university</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/iium.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IIUM</span></span>
-            <span class="university-name">International Islamic University Malaysia</span><span class="university-meta">Gombak · Multidisciplinary university</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.utm.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Teknologi Malaysia official website">
+            <span class="university-name">International Islamic University Malaysia</span><span class="university-meta">Gombak · Multidisciplinary university</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/utm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UTM</span></span>
-            <span class="university-name">Universiti Teknologi Malaysia</span><span class="university-meta">Johor Bahru · Technology and engineering</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.ukm.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Kebangsaan Malaysia official website">
+            <span class="university-name">Universiti Teknologi Malaysia</span><span class="university-meta">Johor Bahru · Technology and engineering</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/ukm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UKM</span></span>
-            <span class="university-name">Universiti Kebangsaan Malaysia</span><span class="university-meta">Bangi · Public university</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://upm.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Putra Malaysia official website">
+            <span class="university-name">Universiti Kebangsaan Malaysia</span><span class="university-meta">Bangi · Public university</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/upm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UPM</span></span>
-            <span class="university-name">Universiti Putra Malaysia</span><span class="university-meta">Serdang · Multidisciplinary research university</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.unikl.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Kuala Lumpur official website">
+            <span class="university-name">Universiti Putra Malaysia</span><span class="university-meta">Serdang · Multidisciplinary research university</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/unikl.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UniKL</span></span>
-            <span class="university-name">Universiti Kuala Lumpur</span><span class="university-meta">Kuala Lumpur · Applied and technical education</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://uitm.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Universiti Teknologi MARA official website">
+            <span class="university-name">Universiti Kuala Lumpur</span><span class="university-meta">Kuala Lumpur · Applied and technical education</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/uitm.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">UiTM</span></span>
-            <span class="university-name">Universiti Teknologi MARA</span><span class="university-meta">Malaysia · Multi-campus public university</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://sunwayuniversity.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Sunway University official website">
+            <span class="university-name">Universiti Teknologi MARA</span><span class="university-meta">Malaysia · Multi-campus public university</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/sunway.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">SUNWAY</span></span>
-            <span class="university-name">Sunway University</span><span class="university-meta">Bandar Sunway · Private university</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://www.apu.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Asia Pacific University of Technology and Innovation official website">
+            <span class="university-name">Sunway University</span><span class="university-meta">Bandar Sunway · Private university</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/apu.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">APU</span></span>
-            <span class="university-name">Asia Pacific University of Technology &amp; Innovation (APU)</span><span class="university-meta">Bukit Jalil · Technology, innovation and creative programmes</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://alfa.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Alfa University College official website">
+            <span class="university-name">Asia Pacific University of Technology &amp; Innovation (APU)</span><span class="university-meta">Bukit Jalil · Technology, innovation and creative programmes</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/alfa.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">ALFA</span></span>
-            <span class="university-name">Alfa University College</span><span class="university-meta">Subang Jaya · Foundation, diploma, degree and postgraduate programmes</span><span class="university-link">Official website ↗</span>
-          </a>
-          <a class="university-card" data-partner-kind="university" href="https://university.taylors.edu.my/" target="_blank" rel="noopener noreferrer" aria-label="Taylor's University official website">
+            <span class="university-name">Alfa University College</span><span class="university-meta">Subang Jaya · Foundation, diploma, degree and postgraduate programmes</span>
+          </article>
+          <article class="university-card" data-partner-kind="university">
             <span class="university-logo"><img src="assets/institutions/taylors.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">TAYLOR'S</span></span>
-            <span class="university-name">Taylor's University</span><span class="university-meta">Subang Jaya · Private university</span><span class="university-link">Official website ↗</span>
-          </a>
+            <span class="university-name">Taylor's University</span><span class="university-meta">Subang Jaya · Private university</span>
+          </article>
         </div>
         <div class="network-note"><span class="network-note-mark">+</span><p><strong>Can’t find your university?</strong> Send us its name and the course you’re interested in. We’ll check how you can apply.</p></div>
         <div class="study-level-strip"><span class="study-level-label">PATHWAYS WE CAN DISCUSS</span><span>College</span><span>Foundation</span><span>Diploma</span><span>Bachelor's</span><span>Master's</span><span>PhD</span></div>
@@ -280,13 +282,13 @@
           <p>Check which curriculum each school follows and which year groups it teaches.</p>
         </div>
         <div class="school-grid" aria-label="School institutions in the XUMOed network">
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/iis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IIS</span></span><span class="school-name">International Islamic School Malaysia</span><span class="school-description">Gombak · Primary and secondary education through A Level. Cambridge curriculum with Islamic studies.</span><a href="https://iium-schools.edu.my/v3/iism/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/brighton.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BRIGHTON</span></span><span class="school-name">Brighton International School</span><span class="school-description">Setiawangsa, Kuala Lumpur · Cambridge curriculum and IGCSE examination centre.</span><a href="https://brighton.edu.my/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/imas.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IMAS</span></span><span class="school-name">International Modern Arabic School (IMAS)</span><span class="school-description">Putrajaya / Kuala Lumpur · Arabic-English instruction from Kindergarten to Cambridge A-Levels.</span><a href="https://imas.edu.my/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/baseerah.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BASEERAH</span></span><span class="school-name">Baseerah International School</span><span class="school-description">Sri Gombak · Cambridge Primary, IGCSE and A-Level with Islamic education.</span><a href="https://baseerah.edu.my/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/adni.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">ADNI</span></span><span class="school-name">ADNI Islamic School</span><span class="school-description">Ampang · Private integrated Islamic education from early years to secondary.</span><a href="https://www.adni.edu.my/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/sayfol.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">SAYFOL</span></span><span class="school-name">Sayfol International School</span><span class="school-description">Kuala Lumpur · British curriculum with Cambridge IGCSE and Pearson Edexcel.</span><a href="https://sayfol.edu.my/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
-          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/tis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">TAYLOR'S</span></span><span class="school-name">Taylor's International School</span><span class="school-description">Kuala Lumpur and Puchong · British-based curriculum from Early Years to Secondary; IGCSE.</span><a href="https://www.tis.edu.my/" target="_blank" rel="noopener noreferrer">Visit school website ↗</a></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/iis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IIS</span></span><span class="school-name">International Islamic School Malaysia</span><span class="school-description">Gombak · Primary and secondary education through A Level. Cambridge curriculum with Islamic studies.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/brighton.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BRIGHTON</span></span><span class="school-name">Brighton International School</span><span class="school-description">Setiawangsa, Kuala Lumpur · Cambridge curriculum and IGCSE examination centre.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/imas.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">IMAS</span></span><span class="school-name">International Modern Arabic School (IMAS)</span><span class="school-description">Putrajaya / Kuala Lumpur · Arabic-English instruction from Kindergarten to Cambridge A-Levels.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/baseerah.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">BASEERAH</span></span><span class="school-name">Baseerah International School</span><span class="school-description">Sri Gombak · Cambridge Primary, IGCSE and A-Level with Islamic education.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/adni.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">ADNI</span></span><span class="school-name">ADNI Islamic School</span><span class="school-description">Ampang · Private integrated Islamic education from early years to secondary.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/sayfol.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">SAYFOL</span></span><span class="school-name">Sayfol International School</span><span class="school-description">Kuala Lumpur · British curriculum with Cambridge IGCSE and Pearson Edexcel.</span></article>
+          <article class="school-card" data-partner-kind="school"><span class="school-logo"><img src="assets/institutions/tis.webp" alt="" loading="lazy" decoding="async"><span class="logo-fallback">TAYLOR'S</span></span><span class="school-name">Taylor's International School</span><span class="school-description">Kuala Lumpur and Puchong · British-based curriculum from Early Years to Secondary; IGCSE.</span></article>
         </div>
 
         <div class="college-callout">
@@ -348,7 +350,7 @@
     </section>
 
     <section class="exchange-section" id="exchange">
-      <div class="exchange-image"><img src="assets/iium.jpg" alt="Sultan Haji Ahmad Shah Mosque at IIUM Gombak campus" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph"><span class="photo-credit"><a href="https://www.iium.edu.my/" target="_blank" rel="noopener noreferrer">iium.edu.my <span aria-hidden="true">↗</span></a></span></div>
+      <div class="exchange-image"><img src="assets/iium.jpg" alt="Sultan Haji Ahmad Shah Mosque at IIUM Gombak campus" loading="lazy" decoding="async" data-photo-fallback="Malaysian campus photograph"><span class="photo-credit"><a href="?institution=iium#partners">View profile →</a></span></div>
       <div class="exchange-content">
         <div class="section-kicker section-kicker-light"><span>07</span><span class="kicker-rule"></span><span>LOOKING AHEAD</span></div>
 
@@ -446,10 +448,14 @@
     <details class="shell photo-licenses">
       <summary>Photo credits and licenses</summary>
       <ul>
-        <li>Learning environment · Taylor's International School · <a href="https://www.tis.edu.my/kuala-lumpur-campus/" target="_blank" rel="noopener noreferrer">Official school website</a></li>
+        <li>Learning environment · Taylor's International School · TIS</li>
+        <li>UKM · Gong UKM · Wee Hong · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized, cropped for display · <a href="https://commons.wikimedia.org/wiki/File:Gong_UKM.jpg">Wikimedia Commons</a></li>
+        <li>UPM · PKKSSAAS · Wee Hong · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized, cropped for display · <a href="https://commons.wikimedia.org/wiki/File:PKKSSAAS,_UPM.jpg">Wikimedia Commons</a></li>
+        <li>UiTM · Hayatiar · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized, cropped for display · <a href="https://commons.wikimedia.org/wiki/File:Universiti_Teknologi_MARA_(UiTM).jpg">Wikimedia Commons</a></li>
+        <li>Sunway University · *angys* · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized, cropped for display · <a href="https://commons.wikimedia.org/wiki/File:Sunway_University_main_entrance_2021.jpg">Wikimedia Commons</a></li>
         <li><strong>Perdana Putra</strong> · Photo by CEphoto, Uwe Aranas / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA-3.0</a> · cropped for display · <a href="https://commons.wikimedia.org/wiki/File:Putrajaya_Malaysia_Perdana-Putra-01.jpg" target="_blank" rel="noopener noreferrer">Source</a></li>
         <li><strong>IIUM · Sultan Haji Ahmad Shah Mosque</strong> · Photo: Wiki Farazi · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · cropped · <a href="https://commons.wikimedia.org/wiki/File:Sultan_Haji_Ahmad_Shah_Mosque,_IIUM_20230828_120924.jpg" target="_blank" rel="noopener noreferrer">Image source</a></li>
-        <li><strong>Universiti Malaya · Faculty of Computer Science</strong> · Photo: PeaceSeekers · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped · <a href="https://commons.wikimedia.org/wiki/File:Fakulti_Sains_Komputer_dan_Teknologi_Maklumat_Universiti_Malaya.jpg" target="_blank" rel="noopener noreferrer">Image source</a></li>
+        <li><strong>Universiti Malaya · Dewan Tunku Canselor</strong> · Photo: PeaceSeekers · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped · <a href="https://commons.wikimedia.org/wiki/File:Dewan_Tunku_Canselor_at_night.jpg" target="_blank" rel="noopener noreferrer">Image source</a></li>
         <li><strong>UTM · Kuala Lumpur campus</strong> · Photo: CEphoto, Uwe Aranas · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped · <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_UTM-Campus-Kuala-Lumpur-01.jpg" target="_blank" rel="noopener noreferrer">Image source</a></li>
         <li><strong>Taylor's University · Lakeside Campus</strong> · Photo: Md Shaifuzzaman Ayon · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped · <a href="https://commons.wikimedia.org/wiki/File:Taylor%27s_Lakeside_Campus,_Subang_Jaya,_Malaysia.jpg" target="_blank" rel="noopener noreferrer">Image source</a></li>
       </ul>

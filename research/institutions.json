@@ -1,0 +1,159 @@
+{
+  "um": {
+    "source": "https://study.um.edu.my/bachelor-of-computer-science-software-engineering",
+    "aid": "https://aasd.um.edu.my/financial-aid-for-undergraduate",
+    "qs": "https://www.topuniversities.com/universities/universiti-malaya-um",
+    "housing": "https://hep.um.edu.my/accommodation",
+    "image": "https://commons.wikimedia.org/wiki/File:Dewan_Tunku_Canselor_at_night.jpg",
+    "campus": {
+      "housing": "https://hep.um.edu.my/year-1-bachelor-degree-students",
+      "exchange": "https://studyabroad.um.edu.my/outbound-long-term-faq",
+      "awards": "https://fpe.um.edu.my/FPE/Mini%20Handbook/20252026/Master%20of%20Business%20Administration%20Handbook%20%202025%202026%20latest%206.34pm.pdf#page=7"
+    }
+  },
+  "iium": {
+    "source": "https://kulliyyah.iium.edu.my/kict/bachelor-of-information-technology/",
+    "qs": "https://www.topuniversities.com/universities/international-islamic-university-malaysia-iium",
+    "housing": "https://division.iium.edu.my/rsd/student-residential-mahallah/",
+    "campus": {
+      "housing": "https://division.iium.edu.my/amad/faq/",
+      "exchange": "https://connect.iium.edu.my/outbound-mobility/",
+      "awards": "https://kulliyyah.iium.edu.my/koe/list-of-postgraduate-programmes/"
+    }
+  },
+  "utm": {
+    "source": "https://admission.utm.my/undergraduate-international/",
+    "qs": "https://www.topuniversities.com/universities/universiti-teknologi-malaysia",
+    "housing": "https://www.utm.my/campuslife/housing/",
+    "campus": {
+      "housing": "https://www.utm.my/campuslife/housing/",
+      "exchange": "https://international.utm.my/faq-outbound/",
+      "awards": "https://fke.utm.my/"
+    }
+  },
+  "ukm": {
+    "source": "https://www.ukm.my/",
+    "qs": "https://www.topuniversities.com/universities/universiti-kebangsaan-malaysia-ukm",
+    "image": "https://commons.wikimedia.org/wiki/File:Gong_UKM.jpg",
+    "software": "https://ftsm.ukm.my/v6/bachelor-international",
+    "ukmi": "https://www.ukm.my/studyukm/ukmi/",
+    "mode": "https://www.ukm.my/studyukm/mode-duration-of-study/",
+    "campus": {
+      "housing": "https://www.ukm.my/gsbukm/wp-content/uploads/2024/10/POSTGRADUATE-GUIDES-20242025.pdf#page=49",
+      "exchange": "https://www.ukm.my/mobilitifep/exchange-program/outbound/",
+      "awards": "https://www.ukm.my/portal/postgraduate-programme/"
+    }
+  },
+  "upm": {
+    "source": "https://upm.edu.my/",
+    "qs": "https://www.topuniversities.com/universities/universiti-putra-malaysia-upm",
+    "image": "https://commons.wikimedia.org/wiki/File:PKKSSAAS,_UPM.jpg",
+    "eng": "https://akademik.upm.edu.my/upload/dokumen/20251001094339Fakulti_Kejuruteraan_Sesi_2025-2026_30.9.2025.pdf",
+    "science": "https://science.upm.edu.my/faq",
+    "master": "https://sgs.upm.edu.my/lawatikami/duration_of_study_and_residential_requirements-40579?L=en",
+    "campus": {
+      "housing": "https://pspk.upm.edu.my/upload/dokumen/20260227153441UPM_2026_2027_Prospectus.pdf#page=27",
+      "exchange": "https://intl.upm.edu.my/mobiliti/outbound/pengenalan_program-4092",
+      "awards": "https://sgs.upm.edu.my/upload/dokumen/20251022093536Postgraduate_Student_Handbook_14.10.25_compressed.pdf#page=17"
+    }
+  },
+  "unikl": {
+    "source": "https://www.unikl.edu.my/programme/bachelor-of-mechanical-engineering-with-honours-2/",
+    "qs": "https://www.topuniversities.com/universities/universiti-kuala-lumpur-unikl",
+    "image": "https://www.unikl.edu.my/wp-content/uploads/2023/06/IMG_7248-3.jpg",
+    "campus": {
+      "housing": "https://bmi.unikl.edu.my/home/campus-lifestyles/residential/",
+      "exchange": "https://www.unikl.edu.my/exchange-mobility/international-student-exchange-mobilityisem/isem-outbound/",
+      "awards": "https://www.unikl.edu.my/programme/master-of-science-water-and-hydropower-engineering/"
+    }
+  },
+  "uitm": {
+    "source": "https://ipsis.uitm.edu.my/images/Admission/BROCHURE_INTERNATIONAL_2024.pdf#page=7",
+    "qs": "https://www.topuniversities.com/universities/universiti-teknologi-mara-uitm",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Universiti_Teknologi_MARA_%28UiTM%29.jpg/960px-Universiti_Teknologi_MARA_%28UiTM%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "campus": {
+      "housing": "https://uitmglobal.uitm.edu.my/index.php/international-affairs/services/accommodation",
+      "exchange": "https://uitmglobal.uitm.edu.my/index.php/international-affairs/mobility-programme/outbound/study-abroad",
+      "awards": "https://mindanc.uitm.edu.my/items/show/201"
+    }
+  },
+  "sunway": {
+    "source": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+    "aid": "https://sunwayuniversity.edu.my/international/international-scholarship",
+    "qs": "https://www.topuniversities.com/universities/sunway-university",
+    "housing": "https://sunwayhouse.com.my/faq/",
+    "image": "https://commons.wikimedia.org/wiki/File:Sunway_University_main_entrance_2021.jpg",
+    "campus": {
+      "housing": "https://sunwayuniversity.edu.my/international/experience-sunway",
+      "exchange": "https://sunwayuniversity.edu.my/global-engagement-mobility",
+      "awards": "https://sunwayuniversity.edu.my/about/partnerships-and-collaborations/academic?page=1"
+    }
+  },
+  "apu": {
+    "source": "https://apu.edu.my/course/bsc-hons-in-computer-science",
+    "aid": "https://apu.edu.my/merit-scholarships",
+    "qs": "https://www.topuniversities.com/universities/asia-pacific-university-technology-innovation-apu-malaysia",
+    "image": "https://publicwebsite-media.apu.edu.my/assets/2025-12/Final_2026%20UEC%20Scholarships%20Flyer.pdf?VersionId=jozzHaJRRSlwL5s1sxT4HRU1N5ITLvg0",
+    "campus": {
+      "housing": "https://www.apu.edu.my/index.php/apu-on-campus-residence",
+      "exchange": "https://www.apu.edu.my/apu-study-abroad",
+      "awards": "https://publicwebsite-media.apu.edu.my/assets/2026-01/2026_Pre-U%20Brochure-min.pdf?VersionId=_xnf5nDGF.5Kt1ILE4SFhuxbBuANg6aR#page=20"
+    }
+  },
+  "alfa": {
+    "source": "https://alfa.edu.my/diploma-in-interior-architecture/",
+    "study": "https://alfa.edu.my/international-students/",
+    "image": "https://alfa.edu.my/wp-content/uploads/Grand-Alfa-University-Campus-Entrance-1.png",
+    "catalogue": "https://alfa.edu.my/category/programmes/",
+    "graphic": "https://alfa.edu.my/diploma-in-graphic-design/",
+    "media": "https://alfa.edu.my/diploma-in-multimedia-design/",
+    "campus": {
+      "housing": "https://alfa.edu.my/step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia/"
+    }
+  },
+  "taylors": {
+    "source": "https://university.taylors.edu.my/en/study/explore-all-programmes/computer-science/undergraduate/bachelor-of-computer-science.html",
+    "aid": "https://university.taylors.edu.my/en/study/scholarships-and-financial-aid/undergraduate-scholarships.html",
+    "qs": "https://www.topuniversities.com/universities/taylors-university",
+    "housing": "https://university.taylors.edu.my/en/student-life/support-and-services/accommodation.html",
+    "campus": {
+      "housing": "https://university.taylors.edu.my/content/dam/taylorsrevamp/university/connect-with-us/resource-and-guides/useful-resources/files/taylors-admission-guide-conventional-2027-v15122026.pdf.pdf#page=26",
+      "exchange": "https://university.taylors.edu.my/en/student-life/student-exchange-and-mobility-programmes/outbound-student-exchange.html",
+      "awards": "https://university.taylors.edu.my/en/study/explore-all-programmes/business/dual-awards.html"
+    }
+  },
+  "iis": {
+    "source": "https://iium-schools.edu.my/v3/iism/",
+    "image": "https://iium-schools.edu.my/v3/wp-content/uploads/2021/06/Prospectus-2.jpg"
+  },
+  "brighton": {
+    "source": "https://brighton.edu.my/admissions/",
+    "study": "https://brighton.edu.my/admissions/faqs/",
+    "image": "https://brighton.edu.my/wp-content/uploads/2026/06/IMG_7150-scaled-1024x683.jpg"
+  },
+  "imas": {
+    "source": "https://kl.imas.edu.my/admission",
+    "image": "https://kl.imas.edu.my/web/image/2608-bef7266b/WhatsApp%20Image%202025-07-23%20at%2009.45.25.webp",
+    "study": "https://kl.imas.edu.my/about-us"
+  },
+  "baseerah": {
+    "source": "https://baseerah.edu.my/admission/",
+    "image": "https://malaysiaschool.com/schools/view/Baseerah_International_School",
+    "asset": "https://ik.imagekit.io/malaysiaschool/data/media/photo_6addbd78-10a2-405b-a746-b78707c734ec.jpg"
+  },
+  "adni": {
+    "source": "https://www.adni.edu.my/",
+    "image": "https://m.newpages.com.my/bm/company/798007/news/120236/Exciting-Announcement:-Completion-of-School-New-Piping-System----Waterproofing-Work-@-Adni-Islamic-School--Taman-Sri-Ukay-Ampang!.html",
+    "study": "https://www.adni.edu.my/admissions#apply",
+    "asset": "https://www.newpages.com.my/images/news/120236.jpg"
+  },
+  "sayfol": {
+    "source": "https://sayfol.edu.my/frequently-asked-questions/",
+    "image": "https://www.ischooladvisor.com/malaysia/kuala-lumpur/kuala-lumpur/sayfol-international-school",
+    "asset": "https://www.ischooladvisor.com/assets/img/gallery/ISA1555/ISEZkE0luR4UA0mM.jpg"
+  },
+  "tis": {
+    "source": "https://www.tis.edu.my/admissions/application-process/",
+    "image": "https://www.tis.edu.my/wp-content/uploads/2025/07/Kl-Campus.jpg"
+  }
+}
