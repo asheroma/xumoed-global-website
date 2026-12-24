@@ -1,54 +1,44 @@
 (() => {
-  // Classify the single example in each profile, never the entire course catalogue.
-  const examples = {
-    um: ['bachelor','it','public','school'],
-    iium: ['bachelor','it','public'],
-    utm: ['bachelor','it','public','school'],
-    ukm: ['bachelor','economics','public'],
-    upm: ['bachelor','agriculture','public'],
-    unikl: ['bachelor','engineering','private'],
-    uitm: ['master','gis','public','degree'],
-    sunway: ['bachelor','it','private','alevel'],
-    apu: ['bachelor','it','private'],
-    alfa: ['diploma','design','private','school'],
-    taylors: ['bachelor','it','private','alevel']
+  const fields = {
+    it:/computer science|computing|software engineering|information technology|data science|cyber security|cybersecurity|artificial intelligence/i,
+    engineering:/engineering/i,
+    economics:/economics|econometrics/i,
+    design:/interior (?:architecture|design)/i,
+    agriculture:/agricultur|agronomy|agribusiness|horticulture/i,
+    gis:/geographic(?:al)? information|geoinformatics|geomatics/i,
+    business:/business|accounting|finance|marketing/i,
+    health:/medicine|nursing|dentistry|dental|pharmacy|pharmaceutical|public health/i,
+    education:/education|teaching/i
   };
+  const privateInstitutions = new Set(['unikl','alfa','sunway','apu','taylors']);
   const periods = {early:[1,2,3,4], mid:[5,6,7,8], late:[9,10,11,12]};
-  function shortlist(profiles, {level,subject,certificate,english,start,sector}) {
+  function shortlist(catalogue, {level,subject,english,start,sector}) {
     const rows = [];
-    for (const [id,[degree,field,type,route]] of Object.entries(examples)) {
-      const p = profiles[id];
-      if (!p || (level !== 'any' && level !== degree)) continue;
-      const relevant = subject === 'any' || subject === field;
-      const intake = p.months.filter(m => periods[start]?.includes(m));
-      const threshold = Number(p.english.match(/IELTS(?: Academic)? (\d\.\d)/)?.[1]);
-      const gap = Number(english) < threshold;
-      const preferred = type === sector;
-      const qualification = certificate === route;
-      // Unknown requirements are neutral. Scores only order examples for browsing.
-      const score = 20 * relevant + 5 * preferred + 3 * !!intake.length + 2 * qualification - gap;
-      rows.push({id,type,field,relevant,intake,gap,qualification,score});
-    }
-    rows.sort((a,b) => b.score - a.score);
-    if (!rows.some(row=>row.relevant)) return [];
-    if (subject === 'any') {
-      // When preferences tie, show a variety of subjects before repeating one.
-      const seen = new Set();
-      for (const row of rows) {
-        row.repeat = seen.has(row.field);
-        seen.add(row.field);
+    for (const [id,courses] of Object.entries(catalogue)) {
+      const type = privateInstitutions.has(id) ? 'private' : 'public';
+      let best;
+      for (const course of courses) {
+        if (course.level==='other' || (level!=='any' && level!==course.level)) continue;
+        if (subject!=='any' && !fields[subject]?.test(course.name)) continue;
+        const intake = course.months.filter(m=>periods[start]?.includes(m));
+        const gap = Number(english)<Number(course.english);
+        // Order browsing suggestions only. Certificate equivalency requires an adviser.
+        const score = 5*(type===sector) + 3*!!intake.length + !!course.duration +
+          !!course.english - 2*gap - 6*['2024','2026'].includes(course.guide);
+        if (!best || score>best.score) best = {id,type,course,intake,gap,score};
       }
-      rows.sort((a,b)=>b.score-a.score || a.repeat-b.repeat);
+      if (best) rows.push(best);
     }
-    return rows.slice(0, Math.max(3, Math.min(5, rows.filter(r => r.relevant).length)));
+    return rows.sort((a,b)=>b.score-a.score).slice(0,5);
   }
+
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = shortlist;
     return;
   }
 
-  const profiles = window.XUMO_PROFILES;
-  if (!profiles || !window.HTMLDialogElement?.prototype.showModal) return;
+  const catalogue = window.XUMO_CATALOGUE;
+  if (!catalogue || !window.HTMLDialogElement?.prototype.showModal) return;
   const lang = document.documentElement.lang;
   const i = ({uz:1,ru:2})[lang] || 0;
   const t = text => text.split('|')[i];
@@ -59,14 +49,18 @@
       diploma:'College diploma|Kollej diplomi|Диплом колледжа',
       bachelor:'Bachelor’s degree|Bakalavriat|Бакалавриат',
       master:'Master’s degree|Magistratura|Магистратура',
+      foundation:'Foundation|Tayyorlov dasturi|Подготовительная программа',phd:'Doctorate|Doktorantura|Докторантура',
       other:'Another programme|Boshqa dastur|Другая программа',any}],
     ['subject','What would you like to study?|Qaysi yo‘nalish sizni qiziqtiradi?|Что вам интересно изучать?',{
       it:'Computer science & IT|Informatika va IT|Информатика и ИТ',
-      engineering:'Mechanical engineering|Mashinasozlik|Машиностроение',
+      engineering:'Engineering|Muhandislik|Инженерные науки',
       economics:'Economics|Iqtisodiyot|Экономика',
-      design:'Interior architecture|Interyer arxitekturasi|Архитектура интерьера',
+      design:'Interior design & architecture|Interyer dizayni va arxitekturasi|Дизайн и архитектура интерьера',
       agriculture:'Agricultural science|Qishloq xo‘jaligi|Аграрные науки',
       gis:'Geoinformatics|Geoinformatika|Геоинформатика',
+      business:'Business & finance|Biznes va moliya|Бизнес и финансы',
+      health:'Medicine & health|Tibbiyot va sog‘liqni saqlash|Медицина и здоровье',
+      education:'Education|Pedagogika|Педагогика',
       other:'Another subject|Boshqa yo‘nalish|Другое направление',any}],
     ['certificate','What qualification will you have when you apply?|Hujjat topshirayotganda qaysi diplom yoki attestatingiz bo‘ladi?|Какой документ об образовании у вас будет к моменту подачи заявки?',{
       school:'School leaving certificate|Maktab attestati|Школьный аттестат',
@@ -88,7 +82,7 @@
       public:'Public|Davlat|Государственное',private:'Private|Xususiy|Частное',any:'Either|Farqi yo‘q|Без разницы'}]
   ];
   const names = {};
-  for (const id of Object.keys(examples)) {
+  for (const id of Object.keys(catalogue)) {
     const logo = document.querySelector('img[src$="/'+id+'.webp"]');
     names[id] = logo?.closest('[data-partner-kind]')?.querySelector('.university-name')?.textContent;
   }
@@ -124,14 +118,14 @@
     const msg = form.elements.message;
     const summary = questions.map(([key,,options])=>t(options[answers[key]]));
     summary[3] = 'IELTS Academic — '+summary[3];
-    const note = [title+' · '+summary.join(' / '),rows.filter(r=>r.relevant).map(r=>names[r.id]).join(', ')].filter(Boolean).join('\n');
+    const note = [title+' · '+summary.join(' / '),rows.map(r=>names[r.id]+' — '+r.course.name).join(', ')].filter(Boolean).join('\n');
     const existing = lastNote && (msg.value === lastNote || msg.value.startsWith(lastNote+'\n'))
       ? msg.value.slice(lastNote.length+1) : msg.value;
     const value = [note,existing].filter(Boolean).join('\n');
     if (value.length <= msg.maxLength) {
       msg.value = value;
       lastNote = note;
-      form.elements.pathway.selectedIndex = ({diploma:4,bachelor:1,master:1})[answers.level] || 6;
+      form.elements.pathway.selectedIndex = ({diploma:4,bachelor:1,master:1,phd:1,foundation:4})[answers.level] || 6;
       form.elements.destination.selectedIndex = 0;
       msg.dispatchEvent(new Event('input',{bubbles:true}));
     } else if (!confirm(t('Your message is too long to add these answers. Open the form without adding them?|Javoblarni qo‘shish uchun xabarda joy yetarli emas. Shaklni javoblarsiz ochasizmi?|В сообщении не хватает места для ответов. Открыть форму без них?'))) return;
@@ -141,8 +135,8 @@
   }
 
   function results(panel) {
-    const rows = shortlist(profiles,answers);
-    const matched = rows.some(row=>row.relevant);
+    const rows = shortlist(catalogue,answers);
+    const matched = rows.length;
     const heading = make(panel,'h2','',matched
       ? t('Your shortlist|Siz uchun tanlangan o‘quv yurtlari|Ваша подборка')
       : t('Let’s refine your search|Keling, yo‘nalishni aniqlashtiramiz|Уточним ваш запрос'));
@@ -150,16 +144,11 @@
       ? t('These examples are a starting point. An adviser can check your qualifications, English requirements and the next intake.|Bu dasturlar dastlabki tanlov uchun. Maslahatchi hujjatlaringizni, til talablarini va keyingi qabul muddatini tekshiradi.|Это предварительный список. Консультант проверит документы, требования к английскому и сроки ближайшего набора.')
       : t('Our examples don’t cover this combination yet. Add your preferred programme to the enquiry so an adviser can check it.|Ro‘yxatimizda bu tanlovga mos misol hozircha yo‘q. So‘rovda kerakli dasturni yozing, maslahatchi uni tekshiradi.|В подборке пока нет такого сочетания. Укажите нужную программу в заявке, и консультант проверит варианты.'));
     button(panel,'find-edit',t('Edit answers|Javoblarni o‘zgartirish|Изменить ответы'),()=>{step=0;render(true);});
-    let alternatives = false;
+
     for (const row of rows) {
-      const {id,type,intake,gap,qualification,relevant} = row;
-      if (!relevant && !alternatives) {
-        make(panel,'h3','find-alt',t('Other subjects at this level|Shu bosqichdagi boshqa yo‘nalishlar|Другие направления на этом уровне'));
-        alternatives = true;
-      }
-      const p = profiles[id];
+      const {id,type,intake,gap,course} = row;
       const link = make(panel,'a','find-result');
-      link.href = location.pathname+'?institution='+id+'#partners';
+      link.href = location.pathname+'?institution='+id+'&course='+encodeURIComponent(course.name)+'#partners';
       link.target = '_blank';
       link.rel = 'noopener';
       const img = make(link,'img','');
@@ -167,11 +156,11 @@
       img.src = 'assets/institutions/'+id+'.webp';
       const info = make(link,'span','');
       make(info,'strong','',names[id]);
-      make(info,'span','',p.programme[i]);
+      make(info,'span','',course.name);
       const details = [t(questions[5][2][type])];
       if (intake.length) details.push(...intake.map(m=>new Intl.DateTimeFormat(lang,{month:'long'}).format(new Date(2020,m-1,1))));
-      if (qualification) details.push(t('See entry route|Qabul shartlarini ko‘ring|См. условия поступления'));
-      if (p.english) details.push(p.english+(gap?t(' · above your score| · natijangizdan yuqori| · выше вашего балла'):''));
+      if (course.guide) details.push(t('Guide |Qo‘llanma |Справочник ')+course.guide);
+      if (course.english) details.push('IELTS '+course.english+(gap?t(' · above your score| · natijangizdan yuqori| · выше вашего балла'):''));
       make(info,'small','',details.join('  ·  '));
       make(link,'span','find-arrow','↗');
     }

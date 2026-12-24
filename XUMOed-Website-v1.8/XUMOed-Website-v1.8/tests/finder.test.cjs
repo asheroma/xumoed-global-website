@@ -1,44 +1,47 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const shortlist = require('../finder.js');
-global.window = {};
-require('../profiles.js');
-const profiles = window.XUMO_PROFILES;
-const find = options => shortlist(profiles, {
-  level:'bachelor',subject:'it',certificate:'alevel',english:'5.5',start:'late',sector:'private',...options
+const context = {window:{}};
+require('node:vm').runInNewContext(require('node:fs').readFileSync(require.resolve('../catalogue.js'),'utf8'),context);
+const catalogue = context.window.XUMO_CATALOGUE;
+const sources = require('../../../research/programmes.json');
+const find = options => shortlist(catalogue, {
+  level:'bachelor',subject:'it',english:'5.5',start:'late',sector:'private',...options
 });
 
-test('preferences order programme examples without making admissions decisions',()=>{
-  const rows = find();
-  assert.equal(rows.length,5);
-  assert.equal(rows[0].id,'taylors');
-  assert.equal(rows[0].qualification,true);
-  assert.deepEqual(rows[0].intake,[9]);
-  assert.equal(rows.find(r=>r.id==='sunway').gap,true);
-  assert.equal(rows.find(r=>r.id==='um').gap,false);
-  assert.equal(find({sector:'public'})[0].id,'um');
-  assert.ok(find({english:'none'}).every(r=>!r.gap));
-  assert.ok(find({start:'any'}).every(r=>!r.intake.length));
+test('each published course has an internal source, a level and valid month numbers',()=>{
+  assert.equal(Object.keys(catalogue).length,11);
+  for(const [id,courses] of Object.entries(catalogue)){
+    assert.ok(courses.length);
+    assert.equal(new Set(courses.map(c=>c.name)).size,courses.length);
+    for(const c of courses){
+      assert.ok(c.level && c.name);
+      assert.ok(c.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));
+      assert.equal(new URL(sources[id][c.name]).protocol,'https:');
+    }
+  }
 });
 
-test('other subjects are separated from relevant examples and levels never mix',()=>{
-  const rows = find({subject:'engineering'});
-  assert.equal(rows.length,3);
-  assert.equal(rows[0].id,'unikl');
-  assert.ok(rows.slice(1).every(r=>!r.relevant));
-  assert.deepEqual(find({level:'master',subject:'gis'}).map(r=>r.id),['uitm']);
-  assert.deepEqual(find({level:'diploma',subject:'design'}).map(r=>r.id),['alfa']);
-  assert.deepEqual(find({level:'master'}),[]);
+test('results use the selected level and one actual course per institution',()=>{
+  for(const level of ['foundation','diploma','bachelor','master','phd']){
+    const rows=find({level,subject:'any'});
+    assert.ok(rows.length && rows.length<=5);
+    assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+    for(const row of rows){
+      assert.equal(row.course.level,level);
+      assert.ok(catalogue[row.id].includes(row.course));
+    }
+  }
   assert.deepEqual(find({subject:'other'}),[]);
   assert.deepEqual(find({level:'other'}),[]);
 });
 
-test('open search covers every university example without school cards',()=>{
-  const ids = new Set();
-  for (const subject of ['it','economics','agriculture','engineering','gis','design','any']) {
-    for (const sector of ['public','private','any']) {
-      for (const row of find({level:'any',subject,sector})) if (row.relevant) ids.add(row.id);
-    }
-  }
-  assert.deepEqual(ids,new Set(['um','iium','utm','ukm','upm','unikl','uitm','sunway','apu','alfa','taylors']));
+test('intakes and English scores are specific to a course, missing evidence is neutral',()=>{
+  const sample={um:[{name:'Computer Science',level:'bachelor',months:[2,9],english:'6.0'}]};
+  const [row]=shortlist(sample,{level:'bachelor',subject:'it',start:'late',english:'5.5'});
+  assert.deepEqual(row.intake,[9]);
+  assert.ok(row.gap);
+  assert.ok(find({english:'none'}).every(r=>!r.gap));
+  assert.ok(find({start:'any'}).every(r=>!r.intake.length));
+  assert.ok(find({subject:'engineering',level:'master'}).every(r=>/engineering/i.test(r.course.name)));
 });

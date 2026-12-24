@@ -1,0 +1,102 @@
+{
+  "um": {
+    "source": "https://study.um.edu.my/bachelor-of-computer-science-software-engineering",
+    "aid": "https://aasd.um.edu.my/financial-aid-for-undergraduate",
+    "qs": "https://www.topuniversities.com/universities/universiti-malaya-um",
+    "housing": "https://hep.um.edu.my/accommodation"
+  },
+  "iium": {
+    "source": "https://kulliyyah.iium.edu.my/kict/bachelor-of-information-technology/",
+    "qs": "https://www.topuniversities.com/universities/international-islamic-university-malaysia-iium",
+    "housing": "https://division.iium.edu.my/rsd/student-residential-mahallah/"
+  },
+  "utm": {
+    "source": "https://admission.utm.my/undergraduate-international/",
+    "qs": "https://www.topuniversities.com/universities/universiti-teknologi-malaysia",
+    "housing": "https://www.utm.my/campuslife/housing/"
+  },
+  "ukm": {
+    "source": "https://www.ukm.my/",
+    "qs": "https://www.topuniversities.com/universities/universiti-kebangsaan-malaysia-ukm",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/71/UKM_Bangi_Stadium.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "software": "https://ftsm.ukm.my/v6/bachelor-international",
+    "ukmi": "https://www.ukm.my/studyukm/ukmi/",
+    "mode": "https://www.ukm.my/studyukm/mode-duration-of-study/"
+  },
+  "upm": {
+    "source": "https://upm.edu.my/",
+    "qs": "https://www.topuniversities.com/universities/universiti-putra-malaysia-upm",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Universiti_Putra_Malaysia.jpg/960px-Universiti_Putra_Malaysia.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "eng": "https://akademik.upm.edu.my/upload/dokumen/20251001094339Fakulti_Kejuruteraan_Sesi_2025-2026_30.9.2025.pdf",
+    "science": "https://science.upm.edu.my/faq",
+    "master": "https://sgs.upm.edu.my/lawatikami/duration_of_study_and_residential_requirements-40579?L=en"
+  },
+  "unikl": {
+    "source": "https://www.unikl.edu.my/programme/bachelor-of-mechanical-engineering-with-honours-2/",
+    "qs": "https://www.topuniversities.com/universities/universiti-kuala-lumpur-unikl",
+    "image": "https://www.unikl.edu.my/wp-content/uploads/2023/06/IMG_7248-3.jpg"
+  },
+  "uitm": {
+    "source": "https://ipsis.uitm.edu.my/images/Admission/BROCHURE_INTERNATIONAL_2024.pdf#page=7",
+    "qs": "https://www.topuniversities.com/universities/universiti-teknologi-mara-uitm",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Universiti_Teknologi_MARA_%28UiTM%29.jpg/960px-Universiti_Teknologi_MARA_%28UiTM%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  "sunway": {
+    "source": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+    "aid": "https://sunwayuniversity.edu.my/international/international-scholarship",
+    "qs": "https://www.topuniversities.com/universities/sunway-university",
+    "housing": "https://sunwayhouse.com.my/faq/",
+    "image": "https://sunwayuniversity.edu.my/sites/default/files/styles/homepage_banner/public/homepageslider/2026-08/file.jpg.jpg?h=4f9397fa&itok=qH_E0pTD"
+  },
+  "apu": {
+    "source": "https://apu.edu.my/course/bsc-hons-in-computer-science",
+    "aid": "https://apu.edu.my/merit-scholarships",
+    "qs": "https://www.topuniversities.com/universities/asia-pacific-university-technology-innovation-apu-malaysia",
+    "image": "https://publicwebsite-media.apu.edu.my/assets/2025-10/apu-photo-gallery-1-1800.jpg?VersionId=ddrk1rv3Br_Yf42xUQcF5Y7LXuyQ6hEe"
+  },
+  "alfa": {
+    "source": "https://alfa.edu.my/diploma-in-interior-architecture/",
+    "study": "https://alfa.edu.my/international-students/",
+    "image": "https://alfa.edu.my/wp-content/uploads/Grand-Alfa-University-Campus-Entrance-1.png",
+    "catalogue": "https://alfa.edu.my/category/programmes/",
+    "graphic": "https://alfa.edu.my/diploma-in-graphic-design/",
+    "media": "https://alfa.edu.my/diploma-in-multimedia-design/"
+  },
+  "taylors": {
+    "source": "https://university.taylors.edu.my/en/study/explore-all-programmes/computer-science/undergraduate/bachelor-of-computer-science.html",
+    "aid": "https://university.taylors.edu.my/en/study/scholarships-and-financial-aid/undergraduate-scholarships.html",
+    "qs": "https://www.topuniversities.com/universities/taylors-university",
+    "housing": "https://university.taylors.edu.my/en/student-life/support-and-services/accommodation.html"
+  },
+  "iis": {
+    "source": "https://iium-schools.edu.my/v3/iism/",
+    "image": "https://iium-schools.edu.my/v3/wp-content/uploads/2021/06/Prospectus-2.jpg"
+  },
+  "brighton": {
+    "source": "https://brighton.edu.my/admissions/",
+    "study": "https://brighton.edu.my/admissions/faqs/",
+    "image": "https://brighton.edu.my/wp-content/uploads/2026/06/IMG_7150-scaled-1024x683.jpg"
+  },
+  "imas": {
+    "source": "https://kl.imas.edu.my/admission",
+    "image": "https://kl.imas.edu.my/web/image/2608-bef7266b/WhatsApp%20Image%202025-07-23%20at%2009.45.25.webp",
+    "study": "https://kl.imas.edu.my/about-us"
+  },
+  "baseerah": {
+    "source": "https://baseerah.edu.my/admission/",
+    "image": "https://baseerah.edu.my/wp-content/uploads/2026/04/slider-1-1.jpg"
+  },
+  "adni": {
+    "source": "https://www.adni.edu.my/",
+    "image": "https://www.adni.edu.my/assets/images/secondary/secondary-academic-gallery.jpg",
+    "study": "https://www.adni.edu.my/admissions#apply"
+  },
+  "sayfol": {
+    "source": "https://sayfol.edu.my/frequently-asked-questions/",
+    "image": "https://sayfol.edu.my/wp-content/uploads/2025/03/Home-Background-Image-New-Multipurpose-Hall-Now-Open-03-3000px.jpg"
+  },
+  "tis": {
+    "source": "https://www.tis.edu.my/admissions/application-process/",
+    "image": "https://www.tis.edu.my/wp-content/uploads/2025/07/Kl-Campus.jpg"
+  }
+}

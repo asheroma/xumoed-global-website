@@ -106,3 +106,27 @@
   @keyframes xp-enter { from { opacity:.2; transform:translateY(15px); } to { opacity:1; transform:none; } }
   @keyframes xp-zoom { from { transform:scale(1.08); } to { transform:none; } }
 }
+.xp-catalogue { margin-block:30px; border-top:2px solid var(--gold); padding-top:20px }
+.xp-catalogue-title { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 16px; font:500 30px/1.25 var(--serif) }
+.xp-total { font:600 14px/1.4 var(--sans); color:#795422; font-variant-numeric:tabular-nums }
+.xp-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:8px }
+.xp-controls :is(input,select) { color:var(--navy); font:500 16px var(--sans); background:var(--white); width:100%; min-width:0; height:46px; border:1px solid #17324355; border-radius:7px; padding-inline:10px }
+.xp-controls input { grid-column:1/-1 }
+.xp-list { margin:18px 0; border-top:1px solid var(--line) }
+.xp-course { padding:0; border-bottom:1px solid var(--line) }
+.xp-course summary { position:relative; padding:16px 26px 16px 0; cursor:pointer; list-style:none; line-height:1.4; font-size:17px }
+.xp-course summary::-webkit-details-marker { display:none }
+.xp-course summary::after { content:"+"; position:absolute; right:2px; top:16px; color:#765528; font-size:24px }
+.xp-course[open] summary::after { content:"−" }
+.xp-course[open] summary,.xp-course summary:hover { color:#805821 }
+.xp-course .xp-facts { margin:0 }
+.xp-course .xp-fact dd { font-size:15px }
+.xp-label { display:block; color:#765528; margin-bottom:4px; font:600 13px/1.4 var(--sans) }
+.xp-request,.xp-more { padding:12px 16px; margin:14px 0; background:var(--navy); color:white; border:none; border-radius:6px; min-height:44px; font:600 15px/1.4 var(--sans); max-width:100%; overflow-wrap:anywhere }
+.xp-more { background:none; color:var(--navy); border:1px solid var(--navy); margin:0 }
+.xp-request:hover,.xp-more:hover { background:var(--gold-light); color:var(--navy) }
+.xp-pair .xp-catalogue-title { font-size:22px }
+.xp-pair .xp-course summary { font-size:15px }
+.xp-pair .xp-controls :is(input,select) { padding-inline:4px }
+.xp-photo .xp-campus { object-position:var(--campus-position,center) }
+.xp-guide summary { color:var(--navy); font-weight:600; cursor:pointer; padding:12px 0; border-block:1px solid var(--line) }
