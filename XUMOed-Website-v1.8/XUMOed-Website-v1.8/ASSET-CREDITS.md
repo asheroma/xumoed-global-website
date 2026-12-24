@@ -1,7 +1,7 @@
 # XUMOed Global — asset credits and usage notes (v1.9)
 
 ## Brand assets
-- `assets/nexus-white.png` — supplied XUMOed NEXUS emblem. The header and footer use the original PNG. The hero traces its contours in gold with an inline SVG. The favicon and sharing card use this mark on navy.
+- `assets/xumoed-logo-white.png` — supplied XUMOed Logo Design. The header and footer use the original PNG. The hero traces its contours in gold with an inline SVG. The favicon and sharing card use this mark on navy.
 - `assets/brochure-reference.webp` — brochure reference supplied by the user.
 
 ## Study pathway photography

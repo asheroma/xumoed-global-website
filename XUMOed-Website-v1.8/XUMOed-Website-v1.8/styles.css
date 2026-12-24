@@ -2089,7 +2089,7 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   background: radial-gradient(ellipse at 78% 48%, #25495b 0%, transparent 47%),
               linear-gradient(115deg, #081824 25%, #102735 80%);
 }
-.nexus {
+.xumoed-logo {
   position: relative;
   width: min(37%, 54svh, 490px);
   flex: none;
@@ -2098,7 +2098,7 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
 .brand-footer .brand-mark { background: transparent; border: none; }
 @media (max-width: 620px) {
   .hero-brand .hero-shade { background: radial-gradient(ellipse at 50% 78%, #214457, #081824 68%); }
-  .nexus { width: min(54%, 24svh, 220px); margin: 14px auto 0; }
+  .xumoed-logo { width: min(54%, 24svh, 220px); margin: 14px auto 0; }
 }
 .wing-trace {
   display: block;
