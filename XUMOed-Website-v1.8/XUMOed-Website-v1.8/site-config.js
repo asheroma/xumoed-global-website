@@ -9,5 +9,5 @@ window.XUMO_CONFIG = {
   companyName: "Kavsar Faith Barakah Sdn. Bhd.",
   agencyName: "XUMOed",
   officeAddress: "Megan Avenue 1, Block D, D-6-4, 4, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia.",
-  formEndpoint: "" // Optional HTTPS endpoint accepting a JSON POST.
+  formEndpoint: "/api/enquiry"
 };

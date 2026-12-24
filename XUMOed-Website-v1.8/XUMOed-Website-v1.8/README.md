@@ -13,7 +13,8 @@ A responsive, single-page website for XUMOed Global.
 - `index.html` — page structure and content.
 - `styles.css` — responsive design system.
 - `script.js` — navigation, partner directory, enquiry dialog and form interactions.
-- `site-config.js` — public contact settings and optional form endpoint.
+- `site-config.js` — public contact settings and the same-origin form endpoint.
+- `api/enquiry.js` — Vercel function for consultation emails.
 - `assets/` — XUMOed brand assets and local visual files.
 - `ASSET-CREDITS.md` — photography, trademark and asset-source notes.
 - `CHANGELOG.md` — changes in this release.
@@ -27,7 +28,15 @@ A responsive, single-page website for XUMOed Global.
 - Retained the photography-first pathway cards and no-animation behavior.
 
 ## Enquiry configuration
-`site-config.js` contains XUMOed's public email, WhatsApp, phone, company name and office address. The enquiry form opens a prefilled email unless an HTTPS form endpoint is configured. Do not add secret API keys to browser-side files.
+The website uses the original email draft flow until GET /api/enquiry reports that a sender is configured. Direct submissions go only to xumoed.agency@gmail.com. Resend processes the contact information and message. The function does not store a separate copy or log enquiry bodies.
+
+1. Verify a sending domain in Resend. Create a sending-only key scoped to the domain.
+2. In the XUMOed Vercel project, set RESEND_API_KEY as a sensitive variable and ENQUIRY_FROM to a plain email address on the verified domain. Keep credentials out of Git and site-config.js. Use a trusted deployment only.
+3. Redeploy. Check GET /api/enquiry for ready=true and verify the send button appears on all three pages. A true result indicates configuration, not delivery.
+4. With approval, submit a synthetic enquiry and check the agency inbox and Reply-To. HTTP 202 confirms provider acceptance only. Confirm the visitor privacy notice covers the email processor before launch.
+5. Configure shared rate limiting for POST /api/enquiry in the Vercel firewall. The in-memory guard allows five attempts per IP per minute per warm instance and resets on cold starts.
+
+Run `node --test tests/enquiry.test.cjs` with Node 20 or newer. The test mocks all outgoing mail. Remove the sender configuration and redeploy to return to the draft flow.
 
 ## Before launch
 - Confirm permission for all third-party school/university logos and photography, including remote hotlinking.
