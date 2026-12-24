@@ -42,3 +42,9 @@ Run `node --test tests/enquiry.test.cjs` with Node 20 or newer. The test mocks a
 - Confirm permission for all third-party school/university logos and photography, including remote hotlinking.
 - Confirm the enquiry workflow with the agency inbox/CRM.
 - Review remote images and their mobile crops on the production domain.
+
+## Institution explorer
+
+Open a directory card to view a profile. A comparison link looks like `?institution=taylors&compare=sunway#partners`. Without JavaScript, the cards still lead to official websites.
+
+`profiles.js` contains one example per institution, keyed by the filename of its existing logo. Each translated field is ordered English, Uzbek, Russian. Keep the example, fee basis, tax notes, currency and source together. Review historical schedules before each intake. Leave a price empty when a reliable amount is unavailable. QS positions link to the 2027 world ranking shown on each institution’s QS page. The four campus images reuse the existing gallery assets and footer credits.
