@@ -10,32 +10,24 @@ const messages = {
     "ru": "Закрыть меню"
   },
   "Search results": {
-    "uz": "Topilgan o‘quv yurtlari",
+    "uz": "Natijalar soni",
     "ru": "Найдено учебных заведений"
   },
   "No institutions match that search. Try a different name or clear the filter.": {
     "uz": "Mos o‘quv yurti topilmadi. Boshqa nomni kiriting yoki filtrni tozalang.",
     "ru": "Ничего не найдено. Измените запрос или сбросьте фильтр."
   },
-  "Let's talk about": {
-    "uz": "Muhokama qilamiz",
-    "ru": "Обсудим"
+  "How can we help?": {
+    "uz": "Sizga qanday yordam kerak?",
+    "ru": "Чем вам помочь?"
   },
-  "What can we": {
-    "uz": "Qaysi yo‘nalish",
-    "ru": "Что вас"
+  "We’ll add your selection to the form. Tell us how to reach you and what you’d like to know.": {
+    "uz": "Tanlovingizni shaklga kiritamiz. Savolingizni va siz bilan qanday bog‘lanishimiz mumkinligini yozing.",
+    "ru": "Мы перенесём ваш выбор в форму. Оставьте контакты и напишите, что хотите уточнить."
   },
-  "help you explore?": {
-    "uz": "sizni qiziqtiradi?",
-    "ru": "интересует?"
-  },
-  "Your selection will be added to the consultation form so our team can understand what you are looking for.": {
-    "uz": "Sizga qanday yordam kerakligini bilish uchun tanlovingizni so‘rov shakliga qo‘shamiz.",
-    "ru": "Добавим ваш выбор в форму, чтобы понять, какая помощь нужна."
-  },
-  "Next steps": {
-    "uz": "Keyingi qadamlarni tushuntiramiz.",
-    "ru": "Объясним, что делать дальше."
+  "Tell us about your plans and how to reach you.": {
+    "uz": "Rejalaringiz va siz bilan qanday bog‘lanishimiz mumkinligini yozing.",
+    "ru": "Расскажите о планах и оставьте контакты для связи."
   },
   "XUMOed Global — consultation enquiry": {
     "uz": "XUMOed Global — maslahat uchun so‘rov",
@@ -134,11 +126,11 @@ const messages = {
     "ru": "Написать нам"
   },
   "Resume logo light": {
-    "uz": "Logotip nurini davom ettirish",
+    "uz": "Logotip animatsiyasini davom ettirish",
     "ru": "Возобновить подсветку логотипа"
   },
   "Pause logo light": {
-    "uz": "Logotip nurini to‘xtatish",
+    "uz": "Logotip animatsiyasini to‘xtatish",
     "ru": "Приостановить подсветку логотипа"
   },
   "Previous campus": {
@@ -228,12 +220,19 @@ const translate = text => messages[text]?.[locale] ?? text;
   const studyLevelStrip = document.querySelector('.study-level-strip');
   let activePartnerFilter = 'all';
 
+  // Match common Uzbek apostrophes and Russian spelling variants in local place names.
+  function directoryText(value) {
+    return value.toLowerCase().replace(/ё/g, 'е').replace(/['’‘ʻʼ]/g, '')
+      .replace(/куала[\s-]*лумпур|kuala[\s-]*lumpur/g, 'kualalumpur')
+      .replace(/[-\s]+/g, ' ');
+  }
+
   function updatePartnerDirectory() {
-    const query = (partnerSearch?.value || '').trim().toLocaleLowerCase();
+    const query = directoryText((partnerSearch?.value || '').trim());
     const filterCards = (cards, type) => {
       let visible = 0;
       cards.forEach(card => {
-        const matchesQuery = !query || card.textContent.toLocaleLowerCase().includes(query);
+        const matchesQuery = !query || directoryText(card.textContent).includes(query);
         const matchesType = activePartnerFilter === 'all' || activePartnerFilter === type;
         const show = matchesQuery && matchesType;
         card.hidden = !show;
@@ -369,12 +368,10 @@ const translate = text => messages[text]?.[locale] ?? text;
     selectedPathway = pathway || '';
     const title = document.getElementById('dialog-title');
     const copy = document.querySelector('.dialog-copy');
-    title.innerHTML = selectedService
-      ? `${translate("Let's talk about")}<br><em>${escapeHtml(selectedService)}.</em>`
-      : translate('What can we') + '<br><em>' + translate('help you explore?') + '</em>';
-    copy.textContent = selectedPathway
-      ? selectedPathway + ' — ' + translate('Next steps')
-      : translate('Your selection will be added to the consultation form so our team can understand what you are looking for.');
+    title.textContent = selectedService || selectedPathway || translate('How can we help?');
+    copy.textContent = selectedService || selectedPathway
+      ? translate('We’ll add your selection to the form. Tell us how to reach you and what you’d like to know.')
+      : translate('Tell us about your plans and how to reach you.');
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else document.getElementById('contact').scrollIntoView({ behavior: 'auto' });
   };
@@ -410,9 +407,6 @@ const translate = text => messages[text]?.[locale] ?? text;
     form.scrollIntoView({block: 'start'});
   });
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  }
 
   function showToast(message) {
     toast.textContent = message;
