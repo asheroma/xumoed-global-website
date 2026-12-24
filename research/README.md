@@ -6,6 +6,9 @@ Programme names and facts were extracted from institutional listings, individual
 
 ## Scope
 
+- IIUM has 90 catalogue entries including named study modes. Use programme code MQA/SWA12894 for the Bachelor of Applied Arts and Design (Honours). The normal duration is eight semesters. The six-year maximum is a completion limit, so it is excluded from the duration filter.
+- The campus section of each higher education record in institutions.json links to housing, exchange and award evidence where available. Verify the programme, intake and applicant category before offering a place. APU describes visiting students in its study abroad guide. ALFA exchange and dual awards remain unconfirmed.
+
 - These are published listings, including short courses, online routes and named specialisations. They do not represent a complete inventory or a guarantee of eligibility for international applicants.
 - UiTM programme lengths come from the 2024 international guide. UTM undergraduate entries come from September 2026 and selected postgraduate options from February 2027. APU dates marked 2027 come from course pages. Confirm current availability before giving advice.
 - UM, UniKL, APU and Taylor’s use individual course pages where available. For multiple study modes, the displayed length is normally the full-time route. APU distance courses use the separately identified online route.

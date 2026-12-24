@@ -5,6 +5,13 @@ const context = {window:{}};
 require('node:vm').runInNewContext(require('node:fs').readFileSync(require.resolve('../catalogue.js'),'utf8'),context);
 const catalogue = context.window.XUMO_CATALOGUE;
 const sources = require('../../../research/programmes.json');
+test('IIUM applied arts is available in the catalogue and the design finder',()=>{
+  const degree = catalogue.iium.find(course=>course.code==='MQA/SWA12894');
+  assert.equal(degree.name,'Bachelor of Applied Arts and Design (Honours)');
+  assert.equal(degree.duration,'4 years');
+  assert.equal(degree.description.length,3);
+  assert.ok(find({subject:'design',sector:'public'}).some(row=>row.course===degree));
+});
 const find = options => shortlist(catalogue, {
   level:'bachelor',subject:'it',english:'5.5',start:'late',sector:'private',...options
 });

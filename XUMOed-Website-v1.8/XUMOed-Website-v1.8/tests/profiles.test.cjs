@@ -32,7 +32,14 @@ test('profile data contains localized admissions information, sources and workin
     const refs = require('../../../research/institutions.json')[id];
     assert.ok(refs.source);
     if (p.rank) assert.ok(refs.qs);
-    for (const url of Object.values(refs)) {
+    const {campus,...links} = refs;
+    if (p.campus) {
+      assert.equal(p.campus.length,3,id);
+      assert.ok(p.campus.every(group=>group.length===3 && group.every(Boolean)),id);
+      assert.ok(campus.housing,id);
+      if (id!=='alfa') assert.ok(campus.exchange && campus.awards,id);
+    }
+    for (const url of [...Object.values(links),...Object.values(campus||{})]) {
       assert.equal(new URL(url).protocol,'https:');
     }
   }

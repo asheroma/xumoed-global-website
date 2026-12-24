@@ -97,6 +97,21 @@
     cards.set(id, { card, img, name, meta, school, p, view });
   }
 
+  function normalize(value) {
+    return value.toLowerCase().replace(/['’‘ʻʼ]/g,'').replace(/\bbachelors\b/g,'bachelor')
+      .replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  }
+  const index = new Map();
+  for (const [id,courses] of Object.entries(window.XUMO_CATALOGUE)) {
+    for (const course of courses) {
+      index.set(course,normalize([id,course.name,course.code,course.faculty,...(course.aliases||[])].join(' ')));
+    }
+  }
+  function matchesCourse(course,query) {
+    return normalize(query).split(' ').every(word=>index.get(course).includes(word));
+  }
+  const byCard = new Map([...cards].map(([id,c])=>[c.card,window.XUMO_CATALOGUE[id]]));
+  window.XUMO_MATCH_COURSE = (card,query) => byCard.get(card)?.some(c=>matchesCourse(c,query));
   let active, other, sequence, originalUrl;
   const months = [
     'January February March April May June July August September October November December',
@@ -182,7 +197,9 @@
       const contact = make('button','xp-request',t('Ask about this programme','Dastur haqida so‘rash','Узнать о программе')+' →');
       contact.type = 'button';
       contact.onclick = () => enquire(id,course);
-      row.append(summary,facts,contact);
+      row.append(summary,facts);
+      if (course.description) row.append(make('p','xp-info',course.description[i]));
+      row.append(contact);
       return row;
     }
     let matches,shown;
@@ -192,11 +209,11 @@
       more.hidden = shown>=matches.length;
     }
     function refresh() {
-      const q = search.value.toLowerCase().trim().split(/\s+/);
+      const q = search.value.trim();
       const exact = search.value && search.value===params.get('course');
       matches = courses.filter(c=>(!exact || c.name===search.value) && (!level.value || c.level===level.value) &&
         (!intake.value || c.months.includes(+intake.value)) && matchesDuration(c.duration,length.value) &&
-        (!english.value || c.english===english.value) && q.every(word=>c.name.toLowerCase().includes(word)));
+        (!english.value || c.english===english.value) && (!q || matchesCourse(c,q)));
       count.textContent = matches.length+' / '+courses.length;
       shown=0;
       list.replaceChildren();
@@ -204,7 +221,7 @@
       batch();
     }
     const query = (id===active && params.get('course')) || document.getElementById('partner-search').value.trim();
-    if (query && courses.some(c=>c.name.toLowerCase().includes(query.toLowerCase()))) search.value=query;
+    if (query && normalize(query)!==id && courses.some(c=>matchesCourse(c,query))) search.value=query;
     more.onclick = batch;
     search.oninput = refresh;
     refresh();
@@ -212,6 +229,27 @@
     return box;
   }
 
+  function campusInfo(id, info) {
+    const box = make('div','xp-campus-info');
+    const labels = [t('Housing','Yotoqxona','Общежитие'),t('Exchange','Almashinuv','Обмен'),t('Dual degrees','Qo‘sh diplom','Два диплома')];
+    const tabs = make('div','xp-topics');
+    const panel = make('p','xp-answer',info[0][i]);
+    panel.id = 'campus-answer-'+id;
+    panel.setAttribute('aria-live','polite');
+    labels.forEach((label,n)=>{
+      const button = make('button','',label);
+      button.type='button';
+      button.setAttribute('aria-controls',panel.id);
+      button.setAttribute('aria-pressed',String(n===0));
+      button.onclick=()=>{
+        for (const item of tabs.children) item.setAttribute('aria-pressed',String(item===button));
+        panel.textContent=info[n][i];
+      };
+      tabs.append(button);
+    });
+    box.append(tabs,panel);
+    return box;
+  }
   function profile(id, first) {
     const { name, meta, p, school, img } = cards.get(id);
     const section = make('article', 'xp-page');
@@ -237,6 +275,7 @@
     if (first) title.id = 'xp-title';
     content.append(make('p','xp-meta',meta.split(' · ').slice(1).join(' · ')),title);
     if (p.rank) content.append(make('p','xp-meta', 'QS World University Rankings 2027 · #' + p.rank));
+    if (!school) content.append(campusInfo(id,p.campus));
     const facts = make('dl', 'xp-facts');
     facts.append(fact(school ? text.school : text.example,p.programme[i]));
     const confirm = t('Ask XUMOed','XUMOed’dan so‘rang','Уточните в XUMOed');
@@ -282,7 +321,7 @@
     originalUrl = url.href;
     active = id;
     other = second && second !== id && cards.get(second)?.school === cards.get(id).school ? second : '';
-    sequence = [...cards.keys()].filter(k => !cards.get(k).card.hidden);
+    sequence = [...cards.keys()].filter(k => cards.get(k).school===cards.get(id).school && !cards.get(k).card.hidden);
     if (!sequence.includes(active)) sequence = [active];
     render();
     dialog.showModal();
