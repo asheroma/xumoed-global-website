@@ -81,9 +81,9 @@ const messages = {
     "uz": "Yuborilmoqda…",
     "ru": "Отправляем…"
   },
-  "We use your details to reply. Leave out passport and payment details.": {
-    "uz": "Ma’lumotlaringizdan sizga javob berish uchun foydalanamiz. Pasport va to‘lov ma’lumotlarini kiritmang.",
-    "ru": "Используем ваши данные для ответа. Не указывайте паспортные и платёжные данные."
+  "Resend emails your enquiry to XUMOed so we can reply. Leave out passport and payment details.": {
+    "uz": "Sizga javob bera olishimiz uchun Resend so‘rovingizni XUMOed jamoasiga elektron pochta orqali yuboradi. Pasport va to‘lov ma’lumotlarini kiritmang.",
+    "ru": "Сервис Resend отправит вашу заявку команде XUMOed по электронной почте, чтобы мы могли вам ответить. Не указывайте паспортные и платёжные данные."
   },
   "We couldn’t confirm submission. Your details are still here. Retry or use email.": {
     "uz": "So‘rov yuborilganini tasdiqlay olmadik. Ma’lumotlaringiz shaklda qoldi. Qayta urinib ko‘ring yoki elektron pochta orqali yozing.",
@@ -500,7 +500,7 @@ const translate = text => messages[text]?.[locale] ?? text;
         if (info?.ready !== true || feedback.textContent) return;
         direct = true;
         submit.textContent = translate('Send consultation request');
-        privacy.textContent = translate('We use your details to reply. Leave out passport and payment details.');
+        privacy.textContent = translate('Resend emails your enquiry to XUMOed so we can reply. Leave out passport and payment details.');
       }).catch(() => {});
   }
 
