@@ -232,7 +232,7 @@ const translate = text => messages[text]?.[locale] ?? text;
     const filterCards = (cards, type) => {
       let visible = 0;
       cards.forEach(card => {
-        const matchesQuery = !query || directoryText(card.textContent).includes(query);
+        const matchesQuery = !query || directoryText([card.textContent, card.dataset.subject].join(' ')).includes(query);
         const matchesType = activePartnerFilter === 'all' || activePartnerFilter === type;
         const show = matchesQuery && matchesType;
         card.hidden = !show;
