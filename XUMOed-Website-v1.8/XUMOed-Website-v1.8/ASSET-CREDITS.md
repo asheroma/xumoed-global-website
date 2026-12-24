@@ -1,8 +1,7 @@
 # XUMOed Global — asset credits and usage notes (v1.9)
 
 ## Brand assets
-- `assets/xumo-mark.webp` — XUMOed emblem supplied by the user. Preserved without changing its silhouette. Used in the site header and footer, not in the Who We Are section.
-- `assets/xumo-hero-scene.webp` and `assets/xumo-hero-mobile.webp` — custom homepage hero treatments built around the supplied emblem.
+- `assets/xumoed-logo-white.png` — supplied XUMOed Logo Design. The header and footer use the original PNG. The hero traces its contours in gold with an inline SVG. The favicon and sharing card use this mark on navy.
 - `assets/brochure-reference.webp` — brochure reference supplied by the user.
 
 ## Study pathway photography
@@ -17,7 +16,7 @@ The following photos remain in the campus gallery / destination / exchange secti
 - Universiti Teknologi Malaysia Kuala Lumpur campus — CEphoto, Uwe Aranas, CC BY-SA 3.0.
 - Taylor's University Lakeside Campus — Md Shaifuzzaman Ayon, CC BY-SA 4.0.
 
-Photo captions in the site include source links where applicable. See the linked source pages in the captions.
+Photo captions in the site include source links where applicable. The expandable photo credits in each footer list authors, licenses, crop notices and sources. Image captions link to official websites.
 
 ## Local files and directory labels
 

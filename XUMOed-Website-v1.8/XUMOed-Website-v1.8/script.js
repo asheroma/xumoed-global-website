@@ -10,32 +10,24 @@ const messages = {
     "ru": "Закрыть меню"
   },
   "Search results": {
-    "uz": "Topilgan o‘quv yurtlari",
+    "uz": "Natijalar soni",
     "ru": "Найдено учебных заведений"
   },
   "No institutions match that search. Try a different name or clear the filter.": {
     "uz": "Mos o‘quv yurti topilmadi. Boshqa nomni kiriting yoki filtrni tozalang.",
     "ru": "Ничего не найдено. Измените запрос или сбросьте фильтр."
   },
-  "Let's talk about": {
-    "uz": "Muhokama qilamiz",
-    "ru": "Обсудим"
+  "How can we help?": {
+    "uz": "Sizga qanday yordam kerak?",
+    "ru": "Чем вам помочь?"
   },
-  "What can we": {
-    "uz": "Qaysi yo‘nalish",
-    "ru": "Что вас"
+  "We’ll add your selection to the form. Tell us how to reach you and what you’d like to know.": {
+    "uz": "Tanlovingizni shaklga kiritamiz. Savolingizni va siz bilan qanday bog‘lanishimiz mumkinligini yozing.",
+    "ru": "Мы перенесём ваш выбор в форму. Оставьте контакты и напишите, что хотите уточнить."
   },
-  "help you explore?": {
-    "uz": "sizni qiziqtiradi?",
-    "ru": "интересует?"
-  },
-  "Your selection will be added to the consultation form so our team can understand what you are looking for.": {
-    "uz": "Sizga qanday yordam kerakligini bilish uchun tanlovingizni so‘rov shakliga qo‘shamiz.",
-    "ru": "Добавим ваш выбор в форму, чтобы понять, какая помощь нужна."
-  },
-  "Next steps": {
-    "uz": "Keyingi qadamlarni tushuntiramiz.",
-    "ru": "Объясним, что делать дальше."
+  "Tell us about your plans and how to reach you.": {
+    "uz": "Rejalaringiz va siz bilan qanday bog‘lanishimiz mumkinligini yozing.",
+    "ru": "Расскажите о планах и оставьте контакты для связи."
   },
   "XUMOed Global — consultation enquiry": {
     "uz": "XUMOed Global — maslahat uchun so‘rov",
@@ -134,11 +126,11 @@ const messages = {
     "ru": "Написать нам"
   },
   "Resume logo light": {
-    "uz": "Logotip nurini davom ettirish",
+    "uz": "Logotip animatsiyasini davom ettirish",
     "ru": "Возобновить подсветку логотипа"
   },
   "Pause logo light": {
-    "uz": "Logotip nurini to‘xtatish",
+    "uz": "Logotip animatsiyasini to‘xtatish",
     "ru": "Приостановить подсветку логотипа"
   },
   "Previous campus": {
@@ -228,12 +220,19 @@ const translate = text => messages[text]?.[locale] ?? text;
   const studyLevelStrip = document.querySelector('.study-level-strip');
   let activePartnerFilter = 'all';
 
+  // Match common Uzbek apostrophes and Russian spelling variants in local place names.
+  function directoryText(value) {
+    return value.toLowerCase().replace(/ё/g, 'е').replace(/['’‘ʻʼ]/g, '')
+      .replace(/куала[\s-]*лумпур|kuala[\s-]*lumpur/g, 'kualalumpur')
+      .replace(/[-\s]+/g, ' ');
+  }
+
   function updatePartnerDirectory() {
-    const query = (partnerSearch?.value || '').trim().toLocaleLowerCase();
+    const query = directoryText((partnerSearch?.value || '').trim());
     const filterCards = (cards, type) => {
       let visible = 0;
       cards.forEach(card => {
-        const matchesQuery = !query || card.textContent.toLocaleLowerCase().includes(query);
+        const matchesQuery = !query || directoryText(card.textContent).includes(query);
         const matchesType = activePartnerFilter === 'all' || activePartnerFilter === type;
         const show = matchesQuery && matchesType;
         card.hidden = !show;
@@ -369,12 +368,10 @@ const translate = text => messages[text]?.[locale] ?? text;
     selectedPathway = pathway || '';
     const title = document.getElementById('dialog-title');
     const copy = document.querySelector('.dialog-copy');
-    title.innerHTML = selectedService
-      ? `${translate("Let's talk about")}<br><em>${escapeHtml(selectedService)}.</em>`
-      : translate('What can we') + '<br><em>' + translate('help you explore?') + '</em>';
-    copy.textContent = selectedPathway
-      ? selectedPathway + ' — ' + translate('Next steps')
-      : translate('Your selection will be added to the consultation form so our team can understand what you are looking for.');
+    title.textContent = selectedService || selectedPathway || translate('How can we help?');
+    copy.textContent = selectedService || selectedPathway
+      ? translate('We’ll add your selection to the form. Tell us how to reach you and what you’d like to know.')
+      : translate('Tell us about your plans and how to reach you.');
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else document.getElementById('contact').scrollIntoView({ behavior: 'auto' });
   };
@@ -410,9 +407,6 @@ const translate = text => messages[text]?.[locale] ?? text;
     form.scrollIntoView({block: 'start'});
   });
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  }
 
   function showToast(message) {
     toast.textContent = message;
@@ -548,19 +542,9 @@ const translate = text => messages[text]?.[locale] ?? text;
 
   const hero = document.querySelector('.hero-brand');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const small = matchMedia('(max-width:620px)');
   const title = hero.querySelector('#hero-title');
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const trace = document.createElementNS(svgNS, 'svg');
-  trace.classList.add('wing-trace');
-  trace.setAttribute('aria-hidden', 'true');
-
-  // The two artwork files use different crops of the same wing silhouette.
-  const half = 'M240 254 L94 52 C59 111 86 169 165 229 L208 299 L152 376 H240';
-  const wing = '<path pathLength="1" d="' + half + '"/>' +
-    '<path pathLength="1" d="M72 122 Q80 188 154 236 L189 295 Q154 297 124 269 L152 279 Q61 227 72 122Z"/>' +
-    '<path pathLength="1" d="M130 279 Q154 314 199 302 Q169 351 130 279Z"/>';
-  const outline = half + ' H328 L272 299 L315 229 C394 169 421 111 386 52 Z';
+  const trace = hero.querySelector('.wing-trace');
+  const outline = trace.querySelector('.wing-sketch > path').getAttribute('d');
   // Nested strokes share a leading edge. Shorter strokes concentrate the light
   // near the tip, while the fine amber edge fades along the curved silhouette.
   const light = [
@@ -571,34 +555,9 @@ const translate = text => messages[text]?.[locale] ?? text;
     '<path pathLength="1000" d="' + outline + '" stroke-dasharray="0 ' +
     (1000 - length) + ' ' + length + ' 0" stroke-width="' + width +
     '" stroke-opacity="' + opacity + '" stroke="' +
-    (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#fffce1') + '"/>'
+    (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#ffefa9') + '"/>'
   ).join('');
-  trace.innerHTML = '<g><g class="wing-sketch">' + wing +
-    '<g transform="translate(480 0) scale(-1 1)">' + wing + '</g></g>' +
-    '<g class="beam">' + light + '</g></g>';
-  hero.append(trace);
-
-  function alignTrace() {
-    const photo = hero.querySelector(small.matches ? '.hero-mobile-emblem' : '.hero-background');
-    const bounds = photo.getBoundingClientRect();
-    const parent = hero.getBoundingClientRect();
-    const height = small.matches ? 424 : 280;
-    const style = getComputedStyle(photo);
-    const fit = style.objectFit === 'contain' ? Math.min : Math.max;
-    const scale = fit(bounds.width / 480, bounds.height / height);
-    const [x, y] = style.objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    trace.setAttribute('viewBox', '0 0 480 ' + height);
-    trace.firstElementChild.setAttribute('transform', small.matches ? '' : 'translate(291 52) scale(.389)');
-    Object.assign(trace.style, {
-      width: 480 * scale + 'px', height: height * scale + 'px',
-      left: bounds.left - parent.left + (bounds.width - 480 * scale) * x + 'px',
-      top: bounds.top - parent.top + (bounds.height - height * scale) * y + 'px'
-    });
-  }
-  alignTrace();
-  const observer = new ResizeObserver(alignTrace);
-  observer.observe(hero);
-  hero.querySelectorAll('.hero-background, .hero-mobile-emblem').forEach(img => observer.observe(img));
+  trace.insertAdjacentHTML('beforeend', '<g class="beam">' + light + '</g>');
 
   // Two native animations keep the text intact and avoid per-frame DOM updates.
   // Measure glyph boundaries once so narrow and wide letters appear in full.
