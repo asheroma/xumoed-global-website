@@ -17,7 +17,7 @@ The following photos remain in the campus gallery / destination / exchange secti
 - Universiti Teknologi Malaysia Kuala Lumpur campus — CEphoto, Uwe Aranas, CC BY-SA 3.0.
 - Taylor's University Lakeside Campus — Md Shaifuzzaman Ayon, CC BY-SA 4.0.
 
-Photo captions in the site include source links where applicable. See the linked source pages in the captions.
+Photo captions in the site include source links where applicable. The expandable photo credits in each footer list authors, licenses, crop notices and sources. Image captions link to official websites.
 
 ## Local files and directory labels
 

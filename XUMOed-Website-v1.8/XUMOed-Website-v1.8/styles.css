@@ -2319,3 +2319,25 @@ html:not(:lang(en)) .section-kicker { flex-wrap:wrap; }
 @media(min-width:1081px) and (max-aspect-ratio:3/2) {
   .hero-brand .hero-background { object-fit:contain; object-position:right center; }
 }
+
+/* Official links on images and full attribution in the footer */
+#main .photo-credit {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 0;
+}
+#main .photo-credit a, #main .campus-photo small a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 15px;
+  text-underline-offset: 3px;
+  pointer-events: auto;
+}
+#main .photo-credit a { padding: 0 12px; }
+.photo-licenses { color: var(--white); font-size: 15px; line-height: 1.6; }
+.photo-licenses summary { cursor: pointer; padding: 14px 0; color: var(--gold-light); }
+.photo-licenses ul { padding-left: 20px; margin: 0 0 24px; }
+.photo-licenses li { margin-bottom: 10px; }
+.photo-licenses a { color: var(--gold-light); text-decoration: underline; }
