@@ -77,21 +77,21 @@ const messages = {
     "uz": "So‘rov yuborish",
     "ru": "Отправить запрос"
   },
-  "Your details are used to respond to your enquiry.": {
-    "uz": "Ma’lumotlaringiz so‘rovingizga javob berish uchun ishlatiladi.",
-    "ru": "Используем ваши данные для ответа на запрос."
+  "Sending…": {
+    "uz": "Yuborilmoqda…",
+    "ru": "Отправляем…"
   },
-  "The enquiry could not be delivered. Please try another contact method.": {
-    "uz": "So‘rov yuborilmadi. Boshqa aloqa usulidan foydalaning.",
-    "ru": "Не удалось отправить запрос. Свяжитесь с нами другим способом."
+  "We use your details to reply. Leave out passport and payment details.": {
+    "uz": "Ma’lumotlaringizdan sizga javob berish uchun foydalanamiz. Pasport va to‘lov ma’lumotlarini kiritmang.",
+    "ru": "Используем ваши данные для ответа. Не указывайте паспортные и платёжные данные."
+  },
+  "We couldn’t confirm submission. Your details are still here. Retry or use email.": {
+    "uz": "So‘rov yuborilganini tasdiqlay olmadik. Ma’lumotlaringiz shaklda qoldi. Qayta urinib ko‘ring yoki elektron pochta orqali yozing.",
+    "ru": "Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз или отправьте письмо."
   },
   "Thank you. Your enquiry has been submitted.": {
     "uz": "Rahmat. So‘rovingiz yuborildi.",
     "ru": "Спасибо! Ваш запрос отправлен."
-  },
-  "Your consultation request has been submitted.": {
-    "uz": "Maslahat so‘rovi yuborildi.",
-    "ru": "Запрос на консультацию отправлен."
   },
   "XUMOed consultation enquiry": {
     "uz": "XUMOed — maslahat uchun so‘rov",
@@ -425,9 +425,7 @@ const translate = text => messages[text]?.[locale] ?? text;
       destination: String(data.get('destination') || ''),
       services: data.getAll('services'),
       message: String(data.get('message') || '').trim(),
-      consent: data.get('consent') === 'on',
-      source: 'XUMOed website enquiry',
-      submittedAt: new Date().toISOString()
+      consent: data.get('consent') === 'on'
     };
   }
 
@@ -451,67 +449,105 @@ const translate = text => messages[text]?.[locale] ?? text;
     const valid = /^\+?[\d\s().-]+$/.test(phone.value.trim()) && digits.length >= 7 && digits.length <= 15;
     phone.setCustomValidity(valid ? '' : translate('Enter a phone number with 7 to 15 digits.'));
   }
-  form.addEventListener('input', () => {
-    feedback.textContent = '';
-    validateContact();
-  });
-  if (config.formEndpoint) {
-    form.querySelector('[type="submit"]').textContent = translate('Send consultation request');
-    form.querySelector('.form-privacy').textContent = translate('Your details are used to respond to your enquiry.');
+  const submit = form.querySelector('[type="submit"]');
+  const privacy = form.querySelector('.form-privacy');
+  const endpoint = config.formEndpoint;
+  const draftLabel = submit.textContent.trim();
+  const emailButton = document.createElement('button');
+  const copyButton = document.createElement('button');
+  for (const button of [emailButton, copyButton]) {
+    button.type = 'button';
+    button.hidden = true;
+    button.className = 'copy-enquiry';
+  }
+  emailButton.textContent = draftLabel;
+  copyButton.textContent = translate('Copy enquiry details');
+  feedback.after(emailButton, copyButton);
+
+  function status(kind, text) {
+    feedback.dataset.state = kind;
+    feedback.textContent = text;
+    emailButton.hidden = kind !== 'error';
+    copyButton.hidden = kind !== 'error' && kind !== 'draft';
   }
 
-
-  form?.addEventListener('submit', async event => {
-    event.preventDefault();
-    feedback.textContent = '';
+  function draft() {
     validateContact();
     if (!form.reportValidity()) return;
-    const data = collectFormData();
-    const submit = form.querySelector('[type="submit"]');
-    submit.disabled = true;
-    submit.classList.add('is-loading');
+    const subject = encodeURIComponent(translate('XUMOed consultation enquiry'));
+    const body = encodeURIComponent(enquiryText(collectFormData()));
+    status('draft', translate('Send the draft in your email app. If it did not open, copy your details and email xumoed.agency@gmail.com.'));
+    window.location.href = `mailto:${config.contactEmail}?subject=${subject}&body=${body}`;
+  }
+  emailButton.onclick = draft;
+  copyButton.onclick = async () => {
     try {
-      if (config.formEndpoint) {
-        const response = await fetch(config.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        if (!response.ok) throw new Error(translate('The enquiry could not be delivered. Please try another contact method.'));
-        feedback.textContent = translate('Thank you. Your enquiry has been submitted.');
-        form.reset();
-        showToast(translate('Your consultation request has been submitted.'));
-      } else if (config.contactEmail) {
-        const subject = encodeURIComponent(translate('XUMOed consultation enquiry'));
-        const body = encodeURIComponent(enquiryText(data));
-        window.location.href = `mailto:${config.contactEmail}?subject=${subject}&body=${body}`;
-        feedback.textContent = translate('Send the draft in your email app. If it did not open, copy your details and email xumoed.agency@gmail.com.');
+      await navigator.clipboard.writeText(enquiryText(collectFormData()));
+      showToast(translate('Enquiry details copied.'));
+    } catch {
+      showToast(translate('Clipboard access was unavailable in this browser.'));
+    }
+  };
 
-        let copyButton = document.getElementById('copy-enquiry');
-        if (!copyButton) {
-          copyButton = document.createElement('button');
-          copyButton.type = 'button';
-          copyButton.id = 'copy-enquiry';
-          copyButton.className = 'copy-enquiry';
-          copyButton.textContent = translate('Copy enquiry details');
-          feedback.insertAdjacentElement('afterend', copyButton);
-        }
-        copyButton.onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(enquiryText(collectFormData()));
-            showToast(translate('Enquiry details copied.'));
-          } catch {
-            showToast(translate('Clipboard access was unavailable in this browser.'));
-          }
-        };
-      }
-    } catch (error) {
-      feedback.textContent = error.message === translate('The enquiry could not be delivered. Please try another contact method.') ? error.message : translate('Something went wrong. Please try again.');
+  let direct = false;
+  let busy = false;
+  let requestId;
+  // Leave the email draft available on static previews and unconfigured deployments.
+  if (endpoint && location.protocol === 'https:' && window.crypto?.randomUUID) {
+    fetch(endpoint, { method: 'GET', cache: 'no-store', redirect: 'error' })
+      .then(response => response.ok ? response.json() : null)
+      .then(info => {
+        if (info?.ready !== true || feedback.textContent) return;
+        direct = true;
+        submit.textContent = translate('Send consultation request');
+        privacy.textContent = translate('We use your details to reply. Leave out passport and payment details.');
+      }).catch(() => {});
+  }
+
+  form.addEventListener('input', () => {
+    requestId = undefined;
+    if (!busy) status('', '');
+    validateContact();
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    validateContact();
+    if (!form.reportValidity()) return;
+    if (!direct) return draft();
+    const data = collectFormData();
+    requestId ||= crypto.randomUUID();
+    const payload = { ...data, locale, requestId, website: form.elements.website.value };
+    const controls = [...form.elements].filter(el => !el.disabled);
+    busy = true;
+    controls.forEach(el => { el.disabled = true; });
+    form.setAttribute('aria-busy', 'true');
+    submit.textContent = translate('Sending…');
+    status('pending', translate('Sending…'));
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', redirect: 'error', signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok || (await response.json()).accepted !== true) throw new Error();
+      form.reset();
+      requestId = undefined;
+      status('success', translate('Thank you. Your enquiry has been submitted.'));
+    } catch {
+      status('error', translate('We couldn’t confirm submission. Your details are still here. Retry or use email.'));
     } finally {
-      submit.disabled = false;
-      submit.classList.remove('is-loading');
+      clearTimeout(timeout);
+      controls.forEach(el => { el.disabled = false; });
+      form.removeAttribute('aria-busy');
+      submit.textContent = translate('Send consultation request');
+      busy = false;
     }
   });
+
 
   // Enable submission only after the handler can prevent native form navigation.
   form.querySelector('[type="submit"]').disabled = false;

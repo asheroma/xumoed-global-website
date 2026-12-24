@@ -2315,3 +2315,14 @@ html:not(:lang(en)) .section-kicker { flex-wrap:wrap; }
 .photo-licenses ul { padding-left: 20px; margin: 0 0 24px; }
 .photo-licenses li { margin-bottom: 10px; }
 .photo-licenses a { color: var(--gold-light); text-decoration: underline; }
+
+/* Consultation delivery and fallback controls */
+.enquiry-form .enquiry-trap { display: none; }
+.enquiry-form .form-privacy { font-size: 14px; color: #485b63; }
+.enquiry-form .form-feedback { font-size: 15px; font-weight: 600; }
+.form-feedback:empty { display: none; }
+.form-feedback:not(:empty) { padding: 12px 14px; background: #e5eee4; border-left: 3px solid currentColor; color: #235343; }
+.form-feedback[data-state="error"] { background: #f6e3db; color: #833b24; }
+.form-feedback:is([data-state="pending"], [data-state="draft"]) { background: #e1e9ed; color: var(--navy); }
+.enquiry-form .copy-enquiry { font-size: 14px; min-height: 44px; margin-right: 8px; cursor: pointer; }
+.enquiry-form .copy-enquiry:hover { background: var(--navy); color: white; }
