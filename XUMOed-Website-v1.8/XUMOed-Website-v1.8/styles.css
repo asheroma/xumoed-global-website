@@ -2095,25 +2095,24 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   flex: none;
   margin: 0 auto;
 }
-.nexus img { width: 100%; height: auto; display: block; }
-.nexus .wing-trace { inset: 0; width: 100%; height: 100%; overflow: visible; }
 .brand-footer .brand-mark { background: transparent; border: none; }
 @media (max-width: 620px) {
   .hero-brand .hero-shade { background: radial-gradient(ellipse at 50% 78%, #214457, #081824 68%); }
   .nexus { width: min(54%, 24svh, 220px); margin: 14px auto 0; }
 }
 .wing-trace {
-  position:absolute;
-  pointer-events:none;
-  z-index:3;
-  max-width:none;
-  fill:transparent;
-  stroke:#f2d7a1;
-  stroke-width:1.35;
-  stroke-linejoin:round;
-  stroke-linecap:round;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  stroke-width: 1.95;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-.wing-sketch { display:none; }
+@media (max-width: 860px) {
+  .wing-trace { stroke-width: 2.55; }
+}
 .beam {
   fill:none;
   stroke-linecap:round;
@@ -2138,31 +2137,23 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; box-sha
   .beam-toggle { top:auto; bottom:18px; left:18px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .wing-trace, .beam-toggle { display:none; }
+  .beam, .beam-toggle { display:none; }
   #home .beam path { animation:none !important; }
 }
 @media (prefers-reduced-motion:no-preference) {
   #home.intro-playing #hero-title > :is(span, em) { will-change:clip-path; }
-  #home.intro-playing .wing-sketch { display:block; animation:gild 3.1s both !important; }
   #home.intro-playing .wing-sketch path {
     stroke-dasharray:1; stroke-dashoffset:1;
     animation:trace-wing 1.85s cubic-bezier(.45,0,.2,1) forwards !important;
   }
   #home.intro-playing .wing-sketch g path:first-child { animation-delay:.42s !important; }
   #home.intro-playing .wing-sketch g path:last-child { animation-delay:.68s !important; }
-  #home.intro-playing .nexus img { animation:reveal-emblem 3.1s both !important; }
   #home.intro-playing .hero-attribution { animation:type-letter .35s ease 1.65s both !important; }
 }
 #hero-title > :is(span, em) { display:inline-block; max-width:100%; }
 @keyframes type-letter { from { opacity:0; } to { opacity:1; } }
 
 @keyframes trace-wing { to { stroke-dashoffset:0; } }
-@keyframes gild {
-  0%,44% { fill:transparent; }
-  70% { fill:rgba(231,192,124,.5); opacity:1; }
-  100% { fill:transparent; opacity:0; }
-}
-@keyframes reveal-emblem { 0%,48% { opacity:0; } 96%,100% { opacity:1; } }
 
 /* The original four-photo grid remains available without scripting. */
 .campus-gallery-grid.campus-deck {

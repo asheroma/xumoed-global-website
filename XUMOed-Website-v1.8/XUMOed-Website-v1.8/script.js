@@ -549,17 +549,8 @@ const translate = text => messages[text]?.[locale] ?? text;
   const hero = document.querySelector('.hero-brand');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const title = hero.querySelector('#hero-title');
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const trace = document.createElementNS(svgNS, 'svg');
-  trace.classList.add('wing-trace');
-  trace.setAttribute('aria-hidden', 'true');
-
-  // NEXUS contours in the same coordinate space as the transparent PNG.
-  trace.setAttribute('viewBox', '0 0 320 307.6');
-  const left = 'M160 191 L29.3 9.2 C-4 63 24 115 93 167.3 L131.5 230.4 L80 299.2 L151.5 299.7 L160 288';
-  const outline = left + ' L168.4 299.9 L239.2 300 L188 231 L226.8 167.6 C296 115.5 323.5 63.5 290.4 9.7 Z';
-  const wing = '<path pathLength="1" d="M82.7 173.8 Q18 127.6 9.4 72.6 Q0 169.4 80.3 212.7 Q67 210.2 56.3 203.5 Q83 230 114 226.5 Z"/>' +
-    '<path pathLength="1" d="M123.4 234 Q94 242 66 215 Q96 276 123.4 234Z"/>';
+  const trace = hero.querySelector('.wing-trace');
+  const outline = trace.querySelector('.wing-sketch > path').getAttribute('d');
   // Nested strokes share a leading edge. Shorter strokes concentrate the light
   // near the tip, while the fine amber edge fades along the curved silhouette.
   const light = [
@@ -570,12 +561,9 @@ const translate = text => messages[text]?.[locale] ?? text;
     '<path pathLength="1000" d="' + outline + '" stroke-dasharray="0 ' +
     (1000 - length) + ' ' + length + ' 0" stroke-width="' + width +
     '" stroke-opacity="' + opacity + '" stroke="' +
-    (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#fffce1') + '"/>'
+    (i < 5 ? '#ffbd4e' : i < 8 ? '#ffe391' : '#ffefa9') + '"/>'
   ).join('');
-  trace.innerHTML = '<g class="wing-sketch"><path pathLength="1" d="' + outline + '"/>' +
-    '<g>' + wing + '</g><g transform="translate(319.7 .4) scale(-1 1)">' + wing + '</g></g>' +
-    '<g class="beam">' + light + '</g>';
-  hero.querySelector('.nexus').append(trace);
+  trace.insertAdjacentHTML('beforeend', '<g class="beam">' + light + '</g>');
 
   // Two native animations keep the text intact and avoid per-frame DOM updates.
   // Measure glyph boundaries once so narrow and wide letters appear in full.
