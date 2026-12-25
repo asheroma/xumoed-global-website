@@ -162,7 +162,7 @@
       if (course.guide) details.push(t('Guide |Qo‘llanma |Справочник ')+course.guide);
       if (course.english) details.push('IELTS '+course.english+(gap?t(' · above your score| · natijangizdan yuqori| · выше вашего балла'):''));
       make(info,'small','',details.join('  ·  '));
-      make(link,'span','find-arrow','↗');
+      make(link,'i','agency-arrow find-arrow').setAttribute('aria-hidden','true');
     }
     make(panel,'p','find-hint',t('You can edit your answers in the form before sending.|Yuborishdan oldin javoblaringizni shaklda tahrirlashingiz mumkin.|Перед отправкой ответы можно изменить в форме.'));
     button(foot,'find-back',t('Start over|Qayta boshlash|Начать заново'),()=>{answers={}; step=0; render(true);});
@@ -210,7 +210,11 @@
     render();
   }
   const hero = document.querySelector('.hero-actions a[href="#partners"]');
-  if (hero) hero.replaceWith(button(hero.parentNode,hero.className,title+' ↗',openFinder));
+  if (hero) {
+    const trigger = button(hero.parentNode,hero.className,title,openFinder);
+    make(trigger,'i','agency-arrow').setAttribute('aria-hidden','true');
+    hero.replaceWith(trigger);
+  }
   const directory = document.querySelector('.partner-explorer');
   const banner = document.createElement('div');
   banner.className='find-banner';
