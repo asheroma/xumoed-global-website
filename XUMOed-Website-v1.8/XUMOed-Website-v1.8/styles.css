@@ -1501,8 +1501,6 @@ html, body { overflow-x: clip; }
 .about-lede { max-width: 590px; margin: 25px 0 13px; color: #365b59; font-size: 15px; line-height: 1.85; font-weight: 600; }
 .about-body { max-width: 590px; margin: 0; color: #6a7d78; font-size: 12px; line-height: 1.9; }
 .about-link { display: inline-flex; align-items: center; gap: 13px; margin-top: 26px; padding-bottom: 7px; border-bottom: 1px solid rgba(198,110,85,.62); color: #255d57; font-size: 11px; font-weight: 800; }
-.about-link span { color: var(--clay); transition: transform .2s ease; }
-.about-link:hover span { transform: translate(3px,-3px); }
 .about-facts { display: flex; flex-wrap: wrap; gap: 9px 19px; margin-top: 30px; padding-top: 17px; border-top: 1px solid rgba(33,83,77,.14); width: 100%; }
 .about-facts span { display: inline-flex; align-items: center; gap: 7px; color: #6f827d; font-size: 8px; font-weight: 700; letter-spacing: .04em; }
 .about-facts b { color: var(--clay); font-size: 8px; letter-spacing: .1em; }
@@ -1737,7 +1735,41 @@ html { scroll-behavior: auto !important; }
   border-bottom-color: rgba(157,108,77,.5);
   font-size: 10px;
 }
-.about-link span { color: #9b684e; }
+.agency-arrow {
+  display:inline-grid;
+  place-items:center;
+  vertical-align:middle;
+  flex:none;
+  width:18px;
+  height:18px;
+}
+.agency-arrow::before {
+  content:"";
+  width:100%;
+  height:100%;
+  background:currentColor;
+  -webkit-mask:url("assets/agency-arrow.svg") center/contain no-repeat;
+  mask:url("assets/agency-arrow.svg") center/contain no-repeat;
+  transform:rotate(-35deg);
+}
+:is(.nav-contact,.footer-links,.contact-detail) .agency-arrow { margin-inline-start:6px }
+.service-action .agency-arrow { width:22px; height:22px }
+.about-link .agency-arrow {
+  width:35px;
+  height:35px;
+  padding:6px;
+  color:#86612a;
+  border:1px solid var(--gold);
+  border-radius:50%;
+}
+.about-link .agency-arrow::before { transform:none }
+.about-link:is(:hover,:focus-visible) .agency-arrow { background:var(--gold-light); color:var(--navy-deep) }
+@media (prefers-reduced-motion:no-preference) {
+  .agency-arrow::before { transition:transform .22s ease }
+  .about-link .agency-arrow { transition:background .22s ease,color .22s ease }
+  :is(a,button):hover > .agency-arrow::before { transform:translate(1px,-1px) rotate(-35deg) }
+  a.about-link:hover .agency-arrow::before { transform:translateX(2px) }
+}
 .about-facts { border-top-color: rgba(35,72,70,.16); }
 .about-facts span { color: #687a77; font-size: 8px; }
 .about-principles {
@@ -1867,8 +1899,7 @@ html { scroll-behavior: auto !important; }
 .pathway-card:hover .pathway-image img,
 .campus-photo:hover img,
 .text-button:hover span,
-.inline-link:hover span,
-.about-link:hover span {
+.inline-link:hover span {
   transform: none !important;
 }
 
